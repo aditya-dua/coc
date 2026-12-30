@@ -26,6 +26,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Content saved in /admin/ is committed straight to main. prepare-site.js
+      # stops the deploy if the content is broken, and strips work-in-progress
+      # paintings and their photos from the published copy.
       - name: Prepare static site
         run: |
           mkdir _site
@@ -36,6 +39,7 @@ jobs:
             --exclude 'tools' \
             ./ _site/
           touch _site/.nojekyll
+          node tools/prepare-site.js _site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const data = JSON.parse(fs.readFileSync(path.join(root, "data", "paintings.json"), "utf8"));
+const paintings = JSON.parse(fs.readFileSync(path.join(root, "data", "paintings.json"), "utf8"));
 const outDir = path.join(root, "images");
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -51,7 +51,7 @@ function painting(id, w, h) {
 }
 
 const ratios = [[900, 1200], [1200, 900], [1000, 1000], [900, 1350], [1200, 800]];
-data.paintings.forEach((p, i) => {
+paintings.forEach((p, i) => {
   const [w, h] = ratios[i % ratios.length];
   const file = path.join(root, p.image);
   fs.mkdirSync(path.dirname(file), { recursive: true });
