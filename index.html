@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collage of Colors — Contemporary Artist</title>
+  <meta name="description" content="A simple portfolio of original paintings exploring color, texture, and movement." />
+  <meta property="og:title" content="Collage of Colors — Contemporary Artist" />
+  <meta property="og:description" content="Original paintings exploring color, texture, and movement." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="images/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="home">
+  <header class="nav"><div class="wrap"></div></header>
+
+  <main>
+    <section class="home-hero" id="home">
+      <img src="images/artist-about.png" alt="Artist in a studio surrounded by painting tools" />
+      <div class="home-hero-shade"></div>
+      <div class="home-hero-copy">
+        <span class="eyebrow red">Original paintings · Mixed media</span>
+        <p class="hello">Hello, I create</p>
+        <h1>Stories in<br><em>color.</em></h1>
+        <p id="artistTagline" class="hero-intro"></p>
+        <a class="btn arrow" href="#featured">View selected work</a>
+      </div>
+      <a class="scroll-cue" href="#featured" aria-label="Scroll to selected work">Scroll</a>
+    </section>
+
+    <section class="best-work" id="featured">
+      <div class="wrap">
+        <div class="best-work-head">
+          <div>
+            <span class="eyebrow red">Selected pieces</span>
+            <h2>Some of my best work</h2>
+          </div>
+          <p>Choose a thumbnail to open the full artwork. Use the arrows or swipe to move through the collection.</p>
+        </div>
+        <div class="best-work-grid" id="bestWorkGrid"></div>
+      </div>
+    </section>
+
+    <section class="section selected-work" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow red">Portfolio</span>
+            <h2>My creations</h2>
+          </div>
+          <p class="section-note">Explore the collection by category. Select a piece to see its story and details.</p>
+        </div>
+        <div class="filters home-filters" id="homeFilters" aria-label="Filter portfolio by category"></div>
+        <div class="grid home-grid" id="featuredGrid"></div>
+        <a class="text-link" href="portfolio.html">Explore the full portfolio <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="artist-story" id="about">
+      <img class="artist-story-art" src="images/artist-about.png" alt="Artist in a studio surrounded by painting tools" />
+      <div class="artist-story-copy">
+        <span class="eyebrow red">The artist</span>
+        <h2>Painting what words cannot hold.</h2>
+        <p class="story-lead" id="aboutStatement"></p>
+        <p id="aboutBio"></p>
+        <a class="text-link" href="about.html">Read the full story <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="contact-strip" id="contact">
+      <div class="wrap contact-strip-inner">
+        <div>
+          <span class="eyebrow">Commissions &amp; enquiries</span>
+          <h2>Have a wall waiting<br>for the right story?</h2>
+        </div>
+        <div class="contact-callout">
+          <p>For available work, commissions, exhibitions, or collaborations, send a note directly.</p>
+          <a class="btn btn-light arrow" href="commission.html">Request commissioned work</a>
+          <a class="direct-email" id="contactEmailLink" href="mailto:hello@collageofcolors.com">hello@collageofcolors.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap"></div></footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
