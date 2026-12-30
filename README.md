@@ -44,6 +44,18 @@ Uploaded photos go to `images/portfolio/` and are resized to at most 2000px and 
 
 The admin uses [Sveltia CMS](https://sveltiacms.app/) with GitHub as the backend. Every save is a commit to `main`, which runs the GitHub Pages workflow and publishes the change in a minute or two. The workflow runs `tools/prepare-site.js`, which stops the deploy if a data file is broken or a visible painting's photo is missing.
 
+### Wall mockups
+
+`/admin/mockup.html` shows a painting framed on a wall and downloads the result as a JPG or PNG, for sharing on Instagram or WhatsApp or sending to a buyer. Upload a photo or pick a painting from the website, then choose:
+
+- the frame (none, black, white, oak, walnut, gold or ornate gold), its width, and an optional mat
+- the wall colour and finish (paint, lime plaster, brick or wood panels)
+- the room (sofa, console table, bed or wall only), with an optional picture light
+- the real artwork width, so it's drawn to scale against the furniture
+- the image shape: 3:2, 4:5, 1:1 or 9:16 story
+
+Everything runs in the browser. Photos are not uploaded and nothing is committed to the repository.
+
 ### Work in progress
 
 Turn on **Work in progress (hidden from website)** for a painting to keep it off the site. A WIP painting can be saved without a photo. When deploying, `tools/prepare-site.js` removes WIP paintings from the published `data/paintings.json` and leaves out photos used only by WIP paintings, so they can't be reached on the live site.

@@ -38,7 +38,8 @@ collections:
     description: >-
       Add, edit or remove artworks. The order here is the order on the website;
       drag to rearrange. The homepage "Best work" strip shows the first 6 paintings
-      marked Featured.
+      marked Featured. To preview a painting framed on a wall and download the image,
+      open the Wall mockup tool at http://adityadua.com/coc/admin/mockup.html
     file: data/paintings.json
     identifier_field: title
     summary: "{{title}} · {{series}}"
