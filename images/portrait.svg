@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="g" gradientTransform="rotate(97)">
+      <stop offset="0" stop-color="#d53369"/><stop offset="0.5" stop-color="#b8336a"/><stop offset="1" stop-color="#e8c547"/>
+    </linearGradient>
+    <filter id="b"><feGaussianBlur stdDeviation="48"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <g filter="url(#b)"><circle cx="-480" cy="-850" r="-59" fill="#daae51" opacity="-0.01"/><circle cx="-640" cy="-430" r="69" fill="#b8336a" opacity="0.17"/><circle cx="-320" cy="-220" r="133" fill="#e8c547" opacity="0.03"/><circle cx="-560" cy="-610" r="165" fill="#d53369" opacity="-0.03"/><circle cx="-680" cy="-810" r="21" fill="#daae51" opacity="0.16"/><circle cx="-344" cy="-410" r="-50" fill="#b8336a" opacity="0.25"/></g>
+  <rect width="800" height="1000" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+</svg>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commissioned Work — Collage of Colors</title>
+  <meta name="description" content="Request a personalized painting, nameplate, portrait, wall plate, or handcrafted artwork." />
+  <meta property="og:title" content="Commissioned Work — Collage of Colors" />
+  <link rel="icon" href="images/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="commission">
+  <header class="nav"><div class="wrap"></div></header>
+
+  <main>
+    <section class="page-hero commission-hero">
+      <div class="wrap">
+        <span class="eyebrow red">Made for you</span>
+        <h1>Commissioned work</h1>
+        <p>Share the idea, occasion, space, and feeling you have in mind. We can shape the details together.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="contact commission-layout">
+          <div>
+            <span class="tag">How it works</span>
+            <h1>A personal artwork, thoughtfully made.</h1>
+            <ol class="process-list">
+              <li><b>Tell me your idea</b><span>Choose an art form and share the story, colors, or occasion.</span></li>
+              <li><b>Confirm the direction</b><span>We discuss size, materials, timeline, and budget before work begins.</span></li>
+              <li><b>Creation &amp; delivery</b><span>You receive progress updates before the finished work is dispatched.</span></li>
+            </ol>
+          </div>
+          <div>
+            <div class="form-status" role="status"></div>
+            <form action="send-mail.php" method="post">
+              <input type="hidden" name="form_type" value="commission" />
+              <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" />
+              <div class="form-row">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" required maxlength="100" />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" required maxlength="160" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="phone">Phone (optional)</label>
+                  <input id="phone" name="phone" type="tel" maxlength="30" />
+                </div>
+                <div>
+                  <label for="size">Approximate size</label>
+                  <input id="size" name="size" type="text" maxlength="100" placeholder="e.g. 24 × 36 inches" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="budget">Budget range</label>
+                  <input id="budget" name="budget" type="text" maxlength="100" placeholder="Optional" />
+                </div>
+                <div>
+                  <label for="timeline">Preferred completion date</label>
+                  <input id="timeline" name="timeline" type="date" />
+                </div>
+              </div>
+              <div>
+                <label for="message">Tell me about your idea</label>
+                <textarea id="message" name="message" required maxlength="5000" placeholder="The story, colors, occasion, room, references, or anything else that matters."></textarea>
+              </div>
+              <div>
+                <label for="reference_url">Reference link (optional)</label>
+                <input id="reference_url" name="reference_url" type="url" maxlength="500" placeholder="Link to a reference image or mood board" />
+              </div>
+              <button class="btn arrow" type="submit">Send commission request</button>
+              <p class="form-note">Submitting a request does not create an obligation. Details and pricing are confirmed separately.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap"></div></footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
