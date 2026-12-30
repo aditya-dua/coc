@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Admin for Collage of Colors, served at /admin/.
+# Only GitHub users with write access to the repository can sign in and publish.
+# Every save is a commit to `main`, which triggers the GitHub Pages deploy workflow.
+
+backend:
+  name: github
+  repo: aditya-dua/coc
+  branch: main
+  # Sign in with a fine-grained GitHub token (Contents: read & write on this repo).
+  # To offer a "Sign in with GitHub" button later, deploy Sveltia CMS Authenticator,
+  # add `base_url: <worker URL>` here and add `oauth` to this list.
+  auth_methods: [token]
+
+site_url: http://adityadua.com/coc/
+display_url: http://adityadua.com/coc/
+
+# Relative paths, matching the existing entries, so images resolve both on
+# GitHub Pages (/coc/) and on shared hosting at the domain root.
+media_folder: images/portfolio
+public_folder: images/portfolio
+
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+collections:
+  - name: paintings
+    label: Paintings
+    label_singular: Painting
+    description: >-
+      Add, edit or remove artworks. The order here is the order on the website;
+      drag to rearrange. The homepage "Best work" strip shows the first 6 paintings
+      marked Featured.
+    file: data/paintings.json
+    identifier_field: title
+    summary: "{{title}} · {{series}}"
+    thumbnail: image
+    view_filters:
+      - { label: Featured, field: featured, pattern: true }
+      - { label: Sold, field: available, pattern: false }
+    view_groups:
+      - { label: Category, field: series }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: image
+        label: Photo
+        widget: image
+        hint: Upload a clear photo of the artwork. Large photos are resized and converted automatically.
+      - name: series
+        label: Category
+        widget: string
+        hint: >-
+          Creates the filter buttons on the site. Reuse an existing name exactly
+          (Indian Folk, Spiritual Touch, Pichwai Art, Earth & Essence, Portraits,
+          Wall Plates, Handicrafts, Nameplates) or type a new one.
+      - name: featured
+        label: Featured on homepage
+        widget: boolean
+        default: false
+        hint: The homepage shows the first 6 featured paintings.
+      - name: available
+        label: Available for sale
+        widget: boolean
+        default: true
+        hint: Turn off to show the painting as Sold.
+      - { name: medium, label: Medium, widget: string, default: Original artwork }
+      - { name: dimensions, label: Size, widget: string, default: Details on request }
+      - { name: year, label: Year, widget: string, required: false }
+      - name: story
+        label: Story
+        widget: text
+        required: false
+        hint: One or two sentences shown when a visitor opens the painting.
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Artist & contact details
+        file: data/site.json
+        fields:
+          - { name: name, label: Studio name, widget: string }
+          - { name: tagline, label: Homepage tagline, widget: text }
+          - { name: statement, label: Artist statement, widget: text }
+          - { name: homeBio, label: Short bio (homepage), widget: text }
+          - { name: bio, label: Full bio (About page), widget: text }
+          - { name: email, label: Email, widget: string }
+          - name: whatsapp
+            label: WhatsApp number
+            widget: string
+            hint: Country code and number, digits only, e.g. 918826661888.
+          - { name: location, label: Location line, widget: string }
+          - name: social
+            label: Social links
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { name: instagram, label: Instagram URL, widget: string, required: false }
+              - { name: facebook, label: Facebook URL, widget: string, required: false }
+              - { name: youtube, label: YouTube URL, widget: string, required: false }
+              - { name: pinterest, label: Pinterest URL, widget: string, required: false }
+          - name: formspreeId
+            label: Formspree form ID
+            widget: string
+            required: false
+            hint: Optional. Lets the contact form send email directly from GitHub Pages.

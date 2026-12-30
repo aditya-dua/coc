@@ -1,43 +1,222 @@
-{
-  "artist": {
-    "name": "Collage of Colors",
-    "tagline": "Indian folk traditions, spiritual art, portraiture, and handcrafted pieces brought together through color and story.",
-    "statement": "Art, for me, is a way of capturing emotions, stories, and little moments of life that often go unnoticed.",
-    "homeBio": "Born in Udaipur, I draw inspiration from its rich heritage and from Indian folk traditions including Pichwai, Madhubani, mural, Kalamkari, and spiritual art.",
-    "bio": "My uncharted journey began with childhood sketches and evolved into a deep passion for acrylics and oil paintings. Born in Udaipur, I draw profound inspiration from its rich heritage, intricate artistry, and timeless cultural essence. My artistic soul resonates with Indian folk traditions — Pichwai, Madhubani, mural, Kalamkari, and spiritual art forms that continue to inspire and shape my creations. I also explore refurbished furniture, trays, handmade nameplates, wall hangings, and personalized creations. Collage of Colors is a glimpse into my world, where passion and profession coexist beautifully.",
-    "email": "hello@collageofcolors.com",
-    "whatsapp": "918826661888",
-    "location": "Udaipur, Rajasthan · Commissions welcome",
-    "social": {},
-    "formspreeId": ""
+[
+  {
+    "id": "indian-folk-01",
+    "title": "Indian Folk I",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Indian Folk",
+    "featured": true,
+    "available": true,
+    "image": "images/portfolio/indian-folk-01.jpg",
+    "story": "Inspired by India's living folk-art traditions and their rich visual language."
   },
-  "paintings": [
-    { "id": "indian-folk-01", "title": "Indian Folk I", "medium": "Original artwork", "dimensions": "Details on request", "series": "Indian Folk", "featured": true, "available": true, "image": "images/portfolio/indian-folk-01.jpg", "story": "Inspired by India's living folk-art traditions and their rich visual language." },
-    { "id": "indian-folk-02", "title": "Indian Folk II", "medium": "Original artwork", "dimensions": "Details on request", "series": "Indian Folk", "featured": true, "available": true, "image": "images/portfolio/indian-folk-02.jpg", "story": "A celebration of heritage, pattern, and storytelling through color." },
-    { "id": "indian-folk-03", "title": "Indian Folk III", "medium": "Original artwork", "dimensions": "Details on request", "series": "Indian Folk", "featured": false, "available": true, "image": "images/portfolio/indian-folk-03.jpg", "story": "Traditional motifs reimagined through a personal, contemporary lens." },
-
-    { "id": "spiritual-01", "title": "Spiritual Touch I", "medium": "Original artwork", "dimensions": "Details on request", "series": "Spiritual Touch", "featured": true, "available": true, "image": "images/portfolio/spiritual-01.jpg", "story": "A devotional work shaped by stillness, symbolism, and faith." },
-    { "id": "spiritual-02", "title": "Spiritual Touch II", "medium": "Original artwork", "dimensions": "Details on request", "series": "Spiritual Touch", "featured": true, "available": true, "image": "images/portfolio/spiritual-02.jpg", "story": "Sacred imagery interpreted through detailed brushwork and vibrant color." },
-    { "id": "spiritual-03", "title": "Spiritual Touch III", "medium": "Original artwork", "dimensions": "Details on request", "series": "Spiritual Touch", "featured": false, "available": true, "image": "images/portfolio/spiritual-03.jpg", "story": "Created as a quiet reflection on harmony and inner strength." },
-
-    { "id": "pichwai-01", "title": "Pichwai I", "medium": "Original artwork", "dimensions": "Details on request", "series": "Pichwai Art", "featured": true, "available": true, "image": "images/portfolio/pichwai-01.jpg", "story": "Rooted in the intricate beauty and devotional heritage of Pichwai art." },
-    { "id": "pichwai-02", "title": "Pichwai II", "medium": "Original artwork", "dimensions": "Details on request", "series": "Pichwai Art", "featured": false, "available": true, "image": "images/portfolio/pichwai-02.jpg", "story": "Ornamental detail and traditional symbolism meet a modern palette." },
-    { "id": "pichwai-03", "title": "Pichwai III", "medium": "Original artwork", "dimensions": "Details on request", "series": "Pichwai Art", "featured": false, "available": true, "image": "images/portfolio/pichwai-03.jpg", "story": "A contemporary expression of one of Rajasthan's treasured art forms." },
-
-    { "id": "earth-01", "title": "Earth & Essence I", "medium": "Original artwork", "dimensions": "Details on request", "series": "Earth & Essence", "featured": true, "available": true, "image": "images/portfolio/earth-01.png", "story": "Nature observed through organic forms, texture, and layered color." },
-    { "id": "earth-02", "title": "Earth & Essence II", "medium": "Original artwork", "dimensions": "Details on request", "series": "Earth & Essence", "featured": false, "available": true, "image": "images/portfolio/earth-02.png", "story": "A study in the quiet rhythms and resilience found in nature." },
-    { "id": "earth-03", "title": "Earth & Essence III", "medium": "Original artwork", "dimensions": "Details on request", "series": "Earth & Essence", "featured": false, "available": true, "image": "images/portfolio/earth-03.jpg", "story": "An earthy composition inspired by the natural world." },
-
-    { "id": "portrait-01", "title": "Portrait I", "medium": "Portrait artwork", "dimensions": "Details on request", "series": "Portraits", "featured": false, "available": true, "image": "images/portfolio/portrait-01.jpg", "story": "A portrait focused on expression, presence, and individual character." },
-    { "id": "portrait-02", "title": "Portrait II", "medium": "Portrait artwork", "dimensions": "Details on request", "series": "Portraits", "featured": false, "available": true, "image": "images/portfolio/portrait-02.jpg", "story": "A personal study of mood and identity." },
-
-    { "id": "wall-plate-01", "title": "Wall Plate I", "medium": "Hand-painted wall plate", "dimensions": "Details on request", "series": "Wall Plates", "featured": false, "available": true, "image": "images/portfolio/wall-plate-01.jpg", "story": "A functional surface transformed into a distinctive decorative artwork." },
-    { "id": "wall-plate-02", "title": "Wall Plate II", "medium": "Hand-painted wall plate", "dimensions": "Details on request", "series": "Wall Plates", "featured": false, "available": true, "image": "images/portfolio/wall-plate-02.jpg", "story": "Hand-painted detail designed to bring color and character to a space." },
-
-    { "id": "handicraft-01", "title": "Handcrafted I", "medium": "Hand-painted object", "dimensions": "Details on request", "series": "Handicrafts", "featured": false, "available": true, "image": "images/portfolio/handicraft-01.jpg", "story": "A handcrafted piece where everyday utility meets folk-inspired art." },
-    { "id": "handicraft-02", "title": "Handcrafted II", "medium": "Hand-painted object", "dimensions": "Details on request", "series": "Handicrafts", "featured": false, "available": true, "image": "images/portfolio/handicraft-02.jpg", "story": "Created by hand as a unique, useful object with its own visual story." },
-
-    { "id": "nameplate-01", "title": "Nameplate I", "medium": "Personalized nameplate", "dimensions": "Made to order", "series": "Nameplates", "featured": false, "available": true, "image": "images/portfolio/nameplate-01.jpg", "story": "A personalized nameplate designed and painted as a one-of-a-kind welcome." },
-    { "id": "nameplate-02", "title": "Nameplate II", "medium": "Personalized nameplate", "dimensions": "Made to order", "series": "Nameplates", "featured": false, "available": true, "image": "images/portfolio/nameplate-02.jpg", "story": "Custom lettering and hand-painted details made for a particular home." }
-  ]
-}
+  {
+    "id": "indian-folk-02",
+    "title": "Indian Folk II",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Indian Folk",
+    "featured": true,
+    "available": true,
+    "image": "images/portfolio/indian-folk-02.jpg",
+    "story": "A celebration of heritage, pattern, and storytelling through color."
+  },
+  {
+    "id": "indian-folk-03",
+    "title": "Indian Folk III",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Indian Folk",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/indian-folk-03.jpg",
+    "story": "Traditional motifs reimagined through a personal, contemporary lens."
+  },
+  {
+    "id": "spiritual-01",
+    "title": "Spiritual Touch I",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Spiritual Touch",
+    "featured": true,
+    "available": true,
+    "image": "images/portfolio/spiritual-01.jpg",
+    "story": "A devotional work shaped by stillness, symbolism, and faith."
+  },
+  {
+    "id": "spiritual-02",
+    "title": "Spiritual Touch II",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Spiritual Touch",
+    "featured": true,
+    "available": true,
+    "image": "images/portfolio/spiritual-02.jpg",
+    "story": "Sacred imagery interpreted through detailed brushwork and vibrant color."
+  },
+  {
+    "id": "spiritual-03",
+    "title": "Spiritual Touch III",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Spiritual Touch",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/spiritual-03.jpg",
+    "story": "Created as a quiet reflection on harmony and inner strength."
+  },
+  {
+    "id": "pichwai-01",
+    "title": "Pichwai I",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Pichwai Art",
+    "featured": true,
+    "available": true,
+    "image": "images/portfolio/pichwai-01.jpg",
+    "story": "Rooted in the intricate beauty and devotional heritage of Pichwai art."
+  },
+  {
+    "id": "pichwai-02",
+    "title": "Pichwai II",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Pichwai Art",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/pichwai-02.jpg",
+    "story": "Ornamental detail and traditional symbolism meet a modern palette."
+  },
+  {
+    "id": "pichwai-03",
+    "title": "Pichwai III",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Pichwai Art",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/pichwai-03.jpg",
+    "story": "A contemporary expression of one of Rajasthan's treasured art forms."
+  },
+  {
+    "id": "earth-01",
+    "title": "Earth & Essence I",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Earth & Essence",
+    "featured": true,
+    "available": true,
+    "image": "images/portfolio/earth-01.png",
+    "story": "Nature observed through organic forms, texture, and layered color."
+  },
+  {
+    "id": "earth-02",
+    "title": "Earth & Essence II",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Earth & Essence",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/earth-02.png",
+    "story": "A study in the quiet rhythms and resilience found in nature."
+  },
+  {
+    "id": "earth-03",
+    "title": "Earth & Essence III",
+    "medium": "Original artwork",
+    "dimensions": "Details on request",
+    "series": "Earth & Essence",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/earth-03.jpg",
+    "story": "An earthy composition inspired by the natural world."
+  },
+  {
+    "id": "portrait-01",
+    "title": "Portrait I",
+    "medium": "Portrait artwork",
+    "dimensions": "Details on request",
+    "series": "Portraits",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/portrait-01.jpg",
+    "story": "A portrait focused on expression, presence, and individual character."
+  },
+  {
+    "id": "portrait-02",
+    "title": "Portrait II",
+    "medium": "Portrait artwork",
+    "dimensions": "Details on request",
+    "series": "Portraits",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/portrait-02.jpg",
+    "story": "A personal study of mood and identity."
+  },
+  {
+    "id": "wall-plate-01",
+    "title": "Wall Plate I",
+    "medium": "Hand-painted wall plate",
+    "dimensions": "Details on request",
+    "series": "Wall Plates",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/wall-plate-01.jpg",
+    "story": "A functional surface transformed into a distinctive decorative artwork."
+  },
+  {
+    "id": "wall-plate-02",
+    "title": "Wall Plate II",
+    "medium": "Hand-painted wall plate",
+    "dimensions": "Details on request",
+    "series": "Wall Plates",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/wall-plate-02.jpg",
+    "story": "Hand-painted detail designed to bring color and character to a space."
+  },
+  {
+    "id": "handicraft-01",
+    "title": "Handcrafted I",
+    "medium": "Hand-painted object",
+    "dimensions": "Details on request",
+    "series": "Handicrafts",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/handicraft-01.jpg",
+    "story": "A handcrafted piece where everyday utility meets folk-inspired art."
+  },
+  {
+    "id": "handicraft-02",
+    "title": "Handcrafted II",
+    "medium": "Hand-painted object",
+    "dimensions": "Details on request",
+    "series": "Handicrafts",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/handicraft-02.jpg",
+    "story": "Created by hand as a unique, useful object with its own visual story."
+  },
+  {
+    "id": "nameplate-01",
+    "title": "Nameplate I",
+    "medium": "Personalized nameplate",
+    "dimensions": "Made to order",
+    "series": "Nameplates",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/nameplate-01.jpg",
+    "story": "A personalized nameplate designed and painted as a one-of-a-kind welcome."
+  },
+  {
+    "id": "nameplate-02",
+    "title": "Nameplate II",
+    "medium": "Personalized nameplate",
+    "dimensions": "Made to order",
+    "series": "Nameplates",
+    "featured": false,
+    "available": true,
+    "image": "images/portfolio/nameplate-02.jpg",
+    "story": "Custom lettering and hand-painted details made for a particular home."
+  }
+]

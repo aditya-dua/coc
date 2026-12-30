@@ -1,11 +1,17 @@
 /* ============================================================
    Collage of Colors — site logic
-   Loads data/paintings.json and renders grids, filters, lightbox.
+   Loads data/site.json + data/paintings.json (edited via /admin/)
+   and renders grids, filters, lightbox.
    ============================================================ */
 (function () {
   "use strict";
 
-  const DATA_URL = new URL("data/paintings.json", document.baseURI).href;
+  // no-cache: content published from /admin/ appears without waiting on the browser cache
+  const loadJSON = (file) =>
+    fetch(new URL("data/" + file, document.baseURI).href, { cache: "no-cache" }).then((r) => {
+      if (!r.ok) throw new Error(file + " " + r.status);
+      return r.json();
+    });
 
   /* ---------- Theme ---------- */
   const THEME_KEY = "coc-theme";
@@ -100,7 +106,7 @@
     return `
       <figure class="card" data-idx="${idx}" tabindex="0" role="button" aria-label="Open ${escapeAttr(p.title)}">
         <div class="frame">
-          <img src="${p.image}" alt="${escapeAttr(p.title)} — ${escapeAttr(p.medium)}" loading="lazy" />
+          <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)} — ${escapeAttr(p.medium)}" loading="lazy" />
           ${sold}
         </div>
         <figcaption>
@@ -215,7 +221,7 @@
       bestGrid.innerHTML = featured.map((p) => {
         const index = list.indexOf(p);
         return `<button class="best-thumb" data-idx="${index}" aria-label="View ${escapeAttr(p.title)}">
-          <img src="${p.image}" alt="${escapeAttr(p.title)}" loading="lazy" />
+          <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)}" loading="lazy" />
         </button>`;
       }).join("");
       bestGrid.querySelectorAll(".best-thumb").forEach((thumb) => {
@@ -322,7 +328,7 @@
           window.location.href = `mailto:${a.email}?subject=${subject}&body=${body}`;
         });
         const note = document.querySelector("#formNote");
-        if (note) note.textContent = "Submitting opens your email app. Add a Formspree ID in data/paintings.json for direct form delivery.";
+        if (note) note.textContent = "Submitting opens your email app. Add a Formspree ID in data/site.json for direct form delivery.";
       }
     }
   }
@@ -365,9 +371,9 @@
   function escapeAttr(s) { return escapeHTML(s); }
 
   /* ---------- Boot ---------- */
-  fetch(DATA_URL)
-    .then((r) => { if (!r.ok) throw new Error("data " + r.status); return r.json(); })
-    .then((data) => {
+  Promise.all([loadJSON("site.json"), loadJSON("paintings.json")])
+    .then(([artist, paintings]) => {
+      const data = { artist, paintings: Array.isArray(paintings) ? paintings.filter((p) => p && p.image) : [] };
       buildChrome(data.artist);
       buildHome(data);
       buildGallery(data);
@@ -377,7 +383,7 @@
       setupPagesFormFallback(data.artist);
     })
     .catch((err) => {
-      console.error("Could not load paintings.json:", err);
+      console.error("Could not load site data:", err);
       window.__galleryLoadError = err && (err.stack || err.message || String(err));
       const main = document.querySelector("main");
       const hasRenderedGallery = document.querySelector(".card");

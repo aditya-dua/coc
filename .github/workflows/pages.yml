@@ -26,6 +26,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Content published from /admin/ is committed straight to main; refuse to
+      # deploy if a data file is broken or a painting points at a missing image.
+      - name: Validate site content
+        run: |
+          node -e '
+            const fs = require("fs");
+            const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+            const site = read("data/site.json");
+            const paintings = read("data/paintings.json");
+            const errors = [];
+            if (!site.name || !site.email) errors.push("data/site.json needs a name and email");
+            if (!Array.isArray(paintings)) errors.push("data/paintings.json must be a list");
+            else paintings.forEach((p, i) => {
+              const label = `Painting #${i + 1} (${p.title || "untitled"})`;
+              if (!p.title) errors.push(`${label}: missing title`);
+              if (!p.image) errors.push(`${label}: missing photo`);
+              else if (!fs.existsSync(p.image)) errors.push(`${label}: photo not found at ${p.image}`);
+            });
+            if (errors.length) { errors.forEach((e) => console.log(`::error::${e}`)); process.exit(1); }
+            console.log(`OK: ${paintings.length} paintings, ${paintings.filter((p) => p.featured).length} featured`);
+          '
+
       - name: Prepare static site
         run: |
           mkdir _site
