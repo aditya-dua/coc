@@ -13,41 +13,60 @@
     header h1 { margin: 0; font: 400 22px Georgia, "Times New Roman", serif; }
     header p { margin: 0; color: var(--muted); font-size: 13px; }
     header a { color: var(--accent); text-decoration: none; font-size: 14px; }
-    .layout { display: grid; grid-template-columns: 320px 1fr; min-height: calc(100vh - 64px); }
-    .controls { padding: 16px 20px 32px; border-right: 1px solid var(--line); background: #fff; overflow-y: auto; }
+    .layout { display: grid; grid-template-columns: 340px 1fr; min-height: calc(100vh - 64px); }
+    .controls { padding: 16px 20px 32px; border-right: 1px solid var(--line); background: #fff; overflow-y: auto; max-height: calc(100vh - 64px); }
     .controls section { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .controls section:last-child { border-bottom: 0; }
     h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    h3 { margin: 12px 0 6px; font-size: 13px; font-weight: 600; }
     label { display: block; margin: 10px 0 4px; font-size: 13px; }
     select, input[type="number"] { width: 100%; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
     input[type="range"] { width: 100%; }
     .row { display: flex; align-items: center; gap: 8px; }
-    .row output { min-width: 44px; text-align: right; font-size: 13px; color: var(--muted); }
+    .row output { min-width: 52px; text-align: right; font-size: 13px; color: var(--muted); }
     .drop { display: grid; place-items: center; min-height: 84px; padding: 12px; border: 1.5px dashed #c9c3b5; border-radius: 10px; text-align: center; color: var(--muted); cursor: pointer; background: var(--bg); }
     .drop.over { border-color: var(--accent); color: var(--accent); }
     .drop input { display: none; }
     .drop strong { color: var(--ink); }
     .choices { display: flex; flex-wrap: wrap; gap: 6px; }
     .choices label { margin: 0; }
-    .choices input { position: absolute; opacity: 0; pointer-events: none; }
+    .choices input, .rooms input { position: absolute; opacity: 0; pointer-events: none; }
     .chip { display: inline-block; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; cursor: pointer; background: #fff; }
     .choices input:checked + .chip { border-color: var(--ink); background: var(--ink); color: #fff; }
-    .choices input:focus-visible + .chip { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .swatch { display: block; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); cursor: pointer; }
-    .choices input:checked + .swatch { outline: 2px solid var(--ink); outline-offset: 2px; }
-    .custom-color { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; }
-    .custom-color input { width: 36px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
+    .choices input:focus-visible + .chip, .rooms input:focus-visible + img { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .rooms label { margin: 0; position: relative; }
+    .rooms img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+    .rooms input:checked + img { border-color: var(--ink); }
+    .frames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 6px; }
+    .frames label { margin: 0; position: relative; font-size: 11px; line-height: 1.2; text-align: center; color: var(--muted); cursor: pointer; }
+    .frames input { position: absolute; opacity: 0; pointer-events: none; }
+    .frames canvas { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 3px; border-radius: 6px; border: 2px solid transparent; background: #1f2a30; }
+    .frames input:checked + canvas { border-color: var(--ink); }
+    .frames input:checked ~ span { color: var(--ink); font-weight: 600; }
+    .frames input:focus-visible + canvas { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .fgroup { grid-column: 1 / -1; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .fgroup:first-child { margin-top: 0; }
+    .sub { margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--bg); }
+    .sub label:first-child { margin-top: 0; }
+    .color-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .color-row input { width: 40px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
     .note { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
-    .check { display: flex; align-items: center; gap: 8px; }
-    .check input { margin: 0; }
-    button.primary { width: 100%; margin-top: 14px; padding: 11px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+    .warn { color: var(--accent); }
+    button { font: inherit; cursor: pointer; }
+    button.primary { width: 100%; margin-top: 14px; padding: 11px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; }
     button.primary:hover { background: var(--accent); }
-    .preview { display: grid; place-items: center; padding: 24px; }
-    .preview canvas { display: block; max-width: 100%; max-height: calc(100vh - 120px); box-shadow: 0 10px 40px rgba(0,0,0,.15); border-radius: 4px; background: #eee; }
-    .error { color: var(--accent); }
-    @media (max-width: 820px) {
+    button.link { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; }
+    .preview { display: grid; place-items: center; align-content: center; gap: 8px; padding: 24px; }
+    .preview canvas { display: block; max-width: 100%; max-height: calc(100vh - 140px); box-shadow: 0 10px 40px rgba(0,0,0,.15); border-radius: 4px; background: #eee; touch-action: none; }
+    .preview canvas.grab { cursor: grab; }
+    .preview canvas.grabbing { cursor: grabbing; }
+    .preview .hint { color: var(--muted); font-size: 13px; }
+    .credit { color: var(--muted); font-size: 12px; }
+    .credit a { color: inherit; }
+    @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
-      .controls { border-right: 0; order: 2; }
+      .controls { border-right: 0; order: 2; max-height: none; }
       .preview { order: 1; padding: 12px; }
     }
   </style>
@@ -55,7 +74,8 @@
 <body>
   <header>
     <h1>Wall mockup</h1>
-    <p>See a painting framed on a wall, then download the image. Photos stay on this device; nothing is uploaded or published.</p>
+    <p>See a painting framed in a real room, then download the image. Photos stay on this device; nothing is uploaded or published.</p>
+    <a href="mockup-simple.html">Simple drawn rooms →</a>
     <a href="./">← Back to admin</a>
   </header>
 
@@ -70,16 +90,48 @@
         <label for="existing">Or pick one from the website</label>
         <select id="existing"><option value="">Loading…</option></select>
         <label for="widthCm">Artwork width (cm, without frame)</label>
-        <input type="number" id="widthCm" value="60" min="10" max="400" step="1" />
+        <input type="number" id="widthCm" value="60" min="10" max="300" step="1" />
         <p class="note" id="sizeNote"></p>
-        <p class="note error" id="fileError" hidden></p>
+        <p class="note warn" id="fileError" hidden></p>
       </section>
 
       <section>
-        <h2>2 · Frame</h2>
-        <div class="choices" id="frames"></div>
+        <h2>2 · Room</h2>
+        <div id="rooms"></div>
+      </section>
+
+      <section>
+        <h2>3 · Frame</h2>
+        <div class="frames" id="frames"></div>
+        <div class="sub" id="customFrame" hidden>
+          <div class="color-row"><input type="color" id="frameColor" value="#7b5636" aria-label="Frame colour" /> Frame colour</div>
+          <label for="frameFinish">Finish</label>
+          <select id="frameFinish">
+            <option value="satin">Satin paint</option>
+            <option value="matte">Matte paint</option>
+            <option value="gloss">Gloss lacquer</option>
+            <option value="metallic">Metal leaf</option>
+            <option value="brushed">Brushed metal</option>
+            <option value="wood">Wood grain</option>
+          </select>
+          <label for="frameProfile">Profile</label>
+          <select id="frameProfile">
+            <option value="rounded">Rounded</option>
+            <option value="flat">Flat</option>
+            <option value="scoop">Scoop</option>
+            <option value="stepped">Stepped</option>
+            <option value="ornate">Carved</option>
+          </select>
+        </div>
+        <div class="sub" id="sampleFrame" hidden>
+          <label class="drop" id="sampleDrop">
+            <input type="file" id="sampleFile" accept="image/*" />
+            <span><strong>Upload a frame sample photo</strong><br />a straight piece, outer edge at the top</span>
+          </label>
+          <p class="note">Photograph the moulding straight on and crop to just the strip. It's repeated along each side with mitred corners.</p>
+        </div>
         <label for="frameCm">Frame width</label>
-        <div class="row"><input type="range" id="frameCm" min="1" max="12" step="0.5" value="4" /><output for="frameCm"></output></div>
+        <div class="row"><input type="range" id="frameCm" min="1" max="14" step="0.5" value="3" /><output for="frameCm"></output></div>
         <label for="mat">Mat (border around the artwork)</label>
         <select id="mat">
           <option value="">No mat</option>
@@ -93,34 +145,13 @@
       </section>
 
       <section>
-        <h2>3 · Wall &amp; room</h2>
-        <div class="choices" id="walls"></div>
-        <div class="custom-color"><input type="color" id="wallColor" value="#efe8dc" aria-label="Custom wall colour" /> Custom colour</div>
-        <label for="texture">Wall finish</label>
-        <select id="texture">
-          <option value="plain">Smooth paint</option>
-          <option value="plaster">Lime plaster</option>
-          <option value="brick">Brick</option>
-          <option value="panels">Wood panels</option>
-        </select>
-        <label for="room">Room</label>
-        <select id="room">
-          <option value="sofa">Living room · sofa</option>
-          <option value="console">Hallway · console table</option>
-          <option value="bed">Bedroom · headboard</option>
-          <option value="wall">Wall only</option>
-        </select>
-        <label class="check"><input type="checkbox" id="spotlight" checked /> Picture light</label>
-      </section>
-
-      <section>
         <h2>4 · Download</h2>
         <label for="format">Image shape</label>
         <select id="format">
-          <option value="landscape">Landscape 3:2 (website, WhatsApp)</option>
-          <option value="portrait">Portrait 4:5 (Instagram post)</option>
-          <option value="square">Square 1:1</option>
-          <option value="story">Story 9:16 (Instagram / WhatsApp status)</option>
+          <option value="original">Whole room photo</option>
+          <option value="1.25">Portrait 4:5 (Instagram post)</option>
+          <option value="1">Square 1:1</option>
+          <option value="1.7778">Story 9:16 (Instagram / WhatsApp status)</option>
         </select>
         <label for="fileType">File type</label>
         <select id="fileType">
@@ -131,7 +162,11 @@
       </section>
     </aside>
 
-    <div class="preview"><canvas id="out" aria-label="Mockup preview"></canvas></div>
+    <div class="preview">
+      <canvas id="out" aria-label="Mockup preview"></canvas>
+      <div class="hint">Drag the painting to move it. <button class="link" id="resetPos" type="button">Reset position</button></div>
+      <div class="credit" id="credit"></div>
+    </div>
   </main>
 
   <script>
@@ -142,57 +177,202 @@
     const canvas = $("out");
     const ctx = canvas.getContext("2d");
 
-    const FRAMES = {
-      none:   { label: "None", kind: "none" },
-      black:  { label: "Black", kind: "solid", color: "#1d1d1d" },
-      white:  { label: "White", kind: "solid", color: "#f1efe9" },
-      oak:    { label: "Oak", kind: "wood", color: "#c29a69", grain: "#8f6638" },
-      walnut: { label: "Walnut", kind: "wood", color: "#5c3b25", grain: "#2f1d10" },
-      gold:   { label: "Gold", kind: "gold" },
-      ornate: { label: "Ornate gold", kind: "gold", ornate: true },
-    };
-    const WALLS = [
-      ["#efe8dc", "Warm white"], ["#e2dccf", "Linen"], ["#d6c1a3", "Sand"], ["#b7c2ab", "Sage"],
-      ["#c98e6b", "Terracotta"], ["#e3bfb6", "Udaipur pink"], ["#9db1c4", "Lake blue"],
-      ["#2e4152", "Indigo"], ["#383735", "Charcoal"],
+    /* Room photos are Unsplash images (see rooms/CREDITS.md).
+       x:      default horizontal centre of the artwork (fraction of photo width)
+       furn:   top edge of the furniture it hangs above (fraction of photo height)
+       gap:    space between furniture and frame, in cm
+       bottom: used instead of furn/gap where there's no furniture to hang above
+       wpc:    scale, as a fraction of photo width per real centimetre (from known furniture sizes)
+       top:    highest point a frame may reach (ceiling, arch, lamp)
+       light:  -1 when the main light comes from the right (shadow falls left), 1 otherwise
+       exposure: < 1 for dimly lit rooms so the artwork doesn't glow */
+    const ROOMS = [
+      { id: "living-black-sofa", group: "Living room", label: "Black velvet sofa", x: 0.5, furn: 0.35, gap: 22, wpc: 0.74 / 210, top: 0.03, light: 1, credit: ["Oluwafunto Akintoye", "bAFeDXWXL90"] },
+      { id: "living-grey-sofa", group: "Living room", label: "Grey sofa", x: 0.365, furn: 0.44, gap: 20, wpc: 0.67 / 220, top: 0.04, light: 1, credit: ["dada design", "o5GiFSl5iYw"] },
+      { id: "living-cream-sofa", group: "Living room", label: "Cream leather sofa", x: 0.51, furn: 0.43, gap: 20, wpc: 0.62 / 185, top: 0.04, light: 1, credit: ["Christian Kaindl", "4uD9w-pxBTA"] },
+      { id: "living-green-sofa", group: "Living room", label: "Sofa with coffee table", x: 0.33, furn: 0.49, gap: 20, wpc: 0.64 / 210, top: 0.04, light: -1, credit: ["Katja Rooke", "77JACslA8G0"] },
+      { id: "living-brick-wall", group: "Living room", label: "Brick wall", x: 0.5, furn: 0.5, gap: 20, wpc: 0.665 / 200, top: 0.03, extend: false, light: 1, exposure: 0.9, credit: ["Felix Luo", "v4dxnzhnja8"] },
+      { id: "living-blue-wall", group: "Living room", label: "Navy wall", x: 0.5, furn: 0.53, gap: 22, wpc: 0.495 / 200, top: 0.04, light: 1, exposure: 0.82, credit: ["Ubaid E. Alyafizi", "BlNC-fhdNgg"] },
+      { id: "living-beige-wall", group: "Living room", label: "Warm plaster wall", x: 0.58, bottom: 0.55, wpc: 0.0034, top: 0.05, light: 1, credit: ["mk. s", "XaFEE8t2pKg"] },
+      { id: "bedroom-tufted", group: "Bedroom", label: "Tufted headboard", x: 0.49, furn: 0.43, gap: 15, wpc: 0.33 / 160, top: 0.17, extend: false, light: -1, credit: ["Lisa Anna", "bUtuQ9WlL3Y"] },
+      { id: "bedroom-grey-headboard", group: "Bedroom", label: "Grey headboard", x: 0.49, furn: 0.44, gap: 15, wpc: 0.3 / 160, top: 0.12, extend: false, light: 1, credit: ["Lisa Anna", "etRc_Kp3U_4"] },
+      { id: "bedroom-black-headboard", group: "Bedroom", label: "Black headboard", x: 0.5, furn: 0.56, gap: 15, wpc: 0.44 / 160, top: 0.04, light: 1, credit: ["mk. s", "yMXYc9L-hxA"] },
+      { id: "bedroom-arch", group: "Bedroom", label: "Arched alcove", x: 0.585, furn: 0.56, gap: 15, wpc: 0.33 / 180, top: 0.3, extend: false, light: 1, credit: ["Spl Interiors", "0tVimluL_ls"] },
+      { id: "bedroom-wood-panel", group: "Bedroom", label: "Wood panel wall", x: 0.6, furn: 0.66, gap: 18, wpc: 0.65 / 180, top: 0.06, extend: false, light: 1, exposure: 0.9, credit: ["WE DO Interior Design & Fit Out", "efi-aJ-0qVs"] },
+      { id: "bedroom-slatted", group: "Bedroom", label: "Slatted panel", x: 0.49, bottom: 0.43, wpc: 0.45 / 180, top: 0.1, extend: false, light: 1, credit: ["Leonardo Vargas", "Ph3didSslQ4"] },
+      { id: "hallway-oak-console", group: "Hallway", label: "Oak console", x: 0.49, furn: 0.66, gap: 30, wpc: 0.62 / 120, top: 0.02, light: 1, credit: ["Ember Navarro", "5CnQ4cPCQps"] },
+      { id: "hallway-slim-console", group: "Hallway", label: "Slim console", x: 0.63, furn: 0.48, gap: 15, wpc: 0.53 / 100, top: 0.02, light: 1, credit: ["Leonardo Vargas", "Id6FViSnv1M"] },
+      { id: "hallway-sideboard", group: "Hallway", label: "Sideboard & plant", x: 0.63, bottom: 0.48, wpc: 0.35 / 100, top: 0.03, light: 1, credit: ["dada design", "pUO_xcVXAeA"] },
+      { id: "study-corner", group: "Study", label: "Desk corner", x: 0.27, furn: 0.53, gap: 30, wpc: 0.43 / 120, top: 0.03, light: 1, credit: ["dada design", "vWyq7C2lfFg"] },
     ];
-    // [width px, height px, visible wall width in cm]
-    const FORMATS = {
-      landscape: [2400, 1600, 340],
-      portrait: [1600, 2000, 240],
-      square: [2000, 2000, 270],
-      story: [1080, 1920, 190],
+
+    /* Frame styles. Each is a stack of moulding bands from the outer edge (a = 0) to the
+       inner lip (b = 1). shape sets the profile shading, metal adds contrast and sheen,
+       tex adds surface detail, cm is the usual moulding width. */
+    const G = "#c9a24a", GD = "#a9822f", GL = "#d6b04f", S = "#c4c4bf", SD = "#3b3f43";
+    const FRAMES = {
+      none:      { label: "None", kind: "none" },
+      black:     { label: "Black", cm: 3, bands: [{ a: 0, b: 1, c: "#1c1c1c", shape: "convex" }] },
+      white:     { label: "White", cm: 3, bands: [{ a: 0, b: 1, c: "#efede7", shape: "convex", scale: 0.7 }] },
+      oak:       { label: "Oak", cm: 4, bands: [{ a: 0, b: 1, c: "#c29a69", shape: "bevel", tex: "grain" }] },
+      walnut:    { label: "Walnut", cm: 4, bands: [{ a: 0, b: 1, c: "#5c3b25", shape: "bevel", tex: "grain" }] },
+      teak:      { label: "Teak", cm: 6, bands: [{ a: 0, b: 0.88, c: "#b0683a", shape: "bevel", tex: "grain" }, { a: 0.88, b: 1, c: "#8a4f2a", shape: "lip" }] },
+      goldleaf:  { label: "Gold leaf", cm: 5, bands: [{ a: 0, b: 1, c: G, shape: "flat", metal: 1, tex: "leaf" }] },
+      brushgold: { label: "Brushed gold", cm: 5, bands: [{ a: 0, b: 0.16, c: GD, shape: "convex", metal: 1 }, { a: 0.16, b: 1, c: GL, shape: "concave", metal: 1, tex: "brushed" }] },
+      champagne: { label: "Champagne", cm: 6, bands: [{ a: 0, b: 0.55, c: "#d9caa3", shape: "flat", metal: 0.5, tex: "brushed" }, { a: 0.55, b: 1, c: G, shape: "bevel", metal: 1 }] },
+      gildwal:   { label: "Gilded walnut", cm: 7, bands: [{ a: 0, b: 1, c: G, c2: "#7a4a2e", shape: "bevel", tex: "grain" }] },
+      baroque:   { label: "Baroque gold", cm: 8, bands: [{ a: 0, b: 0.14, c: G, shape: "convex", metal: 1 }, { a: 0.14, b: 0.76, c: "#d0aa4e", shape: "convex", metal: 1, tex: "ornate" }, { a: 0.76, b: 0.88, c: G, shape: "flat", metal: 1, tex: "beads" }, { a: 0.88, b: 1, c: GD, shape: "bevel", metal: 1 }] },
+      acanthus:  { label: "Acanthus gold", cm: 10, bands: [{ a: 0, b: 0.1, c: GD, shape: "convex", metal: 1 }, { a: 0.1, b: 0.9, c: GL, shape: "convex", metal: 1, tex: "ornate" }, { a: 0.9, b: 1, c: GD, shape: "bevel", metal: 1 }] },
+      antique:   { label: "Antique black & gold", group: "Antique & heritage", cm: 8, bands: [{ a: 0, b: 0.1, c: "#b8913d", shape: "convex", metal: 1, aged: 0.5 }, { a: 0.1, b: 0.82, c: "#2a2520", shape: "convex", tex: "ornate", orn: "#b8913d", aged: 0.5 }, { a: 0.82, b: 1, c: G, shape: "bevel", metal: 1, aged: 0.5 }] },
+      pearl:     { label: "Silver & pearls", cm: 8, bands: [{ a: 0, b: 0.18, c: SD, shape: "convex" }, { a: 0.18, b: 0.28, c: "#a9adb0", shape: "flat", metal: 1, tex: "beads" }, { a: 0.28, b: 0.6, c: "#8c9196", shape: "concave", metal: 1, tex: "pearls" }, { a: 0.6, b: 0.72, c: "#b9bdc0", shape: "convex", metal: 1 }, { a: 0.72, b: 1, c: SD, shape: "bevel" }] },
+      fluted:    { label: "Fluted gold", cm: 9, bands: [{ a: 0, b: 0.16, c: G, shape: "convex", metal: 1, tex: "ornate" }, { a: 0.16, b: 0.86, c: "#d2ad52", shape: "concave", metal: 1, tex: "flutes" }, { a: 0.86, b: 1, c: GD, shape: "bevel", metal: 1 }] },
+      silver:    { label: "Silver & gold step", cm: 7, bands: [{ a: 0, b: 0.28, c: "#b9b8b2", shape: "convex", metal: 1, tex: "brushed" }, { a: 0.28, b: 0.36, c: G, shape: "convex", metal: 1 }, { a: 0.36, b: 1, c: S, shape: "concave", metal: 1, tex: "brushed" }] },
+      scoop:     { label: "Silver scoop", cm: 6, bands: [{ a: 0, b: 1, c: "#cacac5", shape: "concave", metal: 1, tex: "brushed" }] },
+      champsil:  { label: "Champagne silver", cm: 7, bands: [{ a: 0, b: 0.9, c: "#cbc3ad", shape: "bevel", metal: 0.6, tex: "brushed" }, { a: 0.9, b: 1, c: "#a99f86", shape: "lip" }] },
+      rosegold:  { label: "Rose gold", cm: 6, bands: [{ a: 0, b: 1, c: "#c7a28c", shape: "bevel", metal: 0.8, tex: "brushed" }] },
+      bronze:    { label: "Bronze crackle", group: "Antique & heritage", cm: 8, bands: [{ a: 0, b: 0.9, c: "#8a4a1e", shape: "flat", tex: "crackle" }, { a: 0.9, b: 1, c: G, shape: "bevel", metal: 1, aged: 0.6 }] },
+      agedgilt:  { label: "Antique gilt", group: "Antique & heritage", cm: 9, bands: [{ a: 0, b: 0.12, c: "#b8963f", shape: "convex", metal: 1, aged: 0.9 }, { a: 0.12, b: 0.7, c: "#c09a45", shape: "convex", metal: 1, tex: "ornate", aged: 0.9 }, { a: 0.7, b: 0.82, c: "#a8863a", shape: "flat", metal: 1, tex: "beads", aged: 0.9 }, { a: 0.82, b: 1, c: "#9c7c34", shape: "concave", metal: 1, aged: 0.9 }] },
+      florentine:{ label: "Florentine gilt", group: "Antique & heritage", cm: 8, bands: [{ a: 0, b: 0.15, c: "#b59446", shape: "convex", metal: 1, aged: 0.7 }, { a: 0.15, b: 0.85, c: "#c8a554", shape: "concave", metal: 1, tex: "leaf", aged: 1 }, { a: 0.85, b: 1, c: "#a48238", shape: "bevel", metal: 1, aged: 0.7 }] },
+      victorian: { label: "Victorian walnut & gilt", group: "Antique & heritage", cm: 10, bands: [{ a: 0, b: 0.62, c: "#4a2e1c", shape: "convex", tex: "grain", aged: 0.6 }, { a: 0.62, b: 0.88, c: "#bf9a48", shape: "convex", metal: 1, tex: "ornate", aged: 0.8 }, { a: 0.88, b: 1, c: "#a8853a", shape: "bevel", metal: 1, aged: 0.6 }] },
+      teakcarve: { label: "Heritage carved teak", group: "Antique & heritage", cm: 11, bands: [{ a: 0, b: 0.12, c: "#5a3418", shape: "convex", tex: "grain", aged: 0.6 }, { a: 0.12, b: 0.72, c: "#4b2a14", shape: "convex", tex: "ornate", orn: "#8a5a32", aged: 0.7 }, { a: 0.72, b: 0.84, c: "#6b4223", shape: "flat", tex: "beads", aged: 0.6 }, { a: 0.84, b: 1, c: "#5a3418", shape: "bevel", tex: "grain", aged: 0.5 }] },
+      templegold:{ label: "Temple gold", group: "Antique & heritage", cm: 10, bands: [{ a: 0, b: 0.1, c: "#b8862f", shape: "convex", metal: 1, aged: 0.5 }, { a: 0.1, b: 0.24, c: "#c99a3c", shape: "flat", metal: 1, tex: "beads", aged: 0.5 }, { a: 0.24, b: 0.74, c: "#c49433", shape: "convex", metal: 1, tex: "ornate", orn: "#d9ae52", aged: 0.6 }, { a: 0.74, b: 0.86, c: "#7a1f1a", shape: "concave", aged: 0.4 }, { a: 0.86, b: 1, c: "#b8862f", shape: "bevel", metal: 1, aged: 0.5 }] },
+      agedsilver:{ label: "Distressed silver", group: "Antique & heritage", cm: 8, bands: [{ a: 0, b: 0.14, c: "#9a9a92", shape: "convex", metal: 1, aged: 0.8 }, { a: 0.14, b: 0.78, c: "#a9a8a0", shape: "convex", metal: 1, tex: "ornate", aged: 0.9 }, { a: 0.78, b: 1, c: "#8e8d86", shape: "concave", metal: 1, aged: 0.8 }] },
+      ebony:     { label: "Ebony & brass", group: "Antique & heritage", cm: 7, bands: [{ a: 0, b: 0.7, c: "#1e1712", shape: "convex", tex: "grain", aged: 0.4 }, { a: 0.7, b: 0.84, c: "#a88638", shape: "flat", metal: 1, tex: "beads", aged: 0.7 }, { a: 0.84, b: 1, c: "#231a13", shape: "bevel", aged: 0.4 }] },
+      custom:    { label: "Custom colour", group: "Your own", custom: true, cm: 5 },
+      sample:    { label: "Your frame photo", group: "Your own", sample: true, cm: 6 },
+    };
+    const FRAME_GROUPS = ["Classic", "Antique & heritage", "Your own"];
+
+    // profile shading across a band: [position from outer edge, lighten (+) / darken (-)]
+    const PROFILES = {
+      flat:    [[0, 0.06], [1, -0.06]],
+      convex:  [[0, -0.38], [0.28, 0.24], [0.5, 0.1], [1, -0.42]],
+      concave: [[0, 0.18], [0.45, -0.34], [0.85, 0.04], [1, 0.26]],
+      bevel:   [[0, 0.24], [0.15, 0.12], [1, -0.28]],
+      lip:     [[0, 0.32], [0.45, 0.02], [1, -0.45]],
     };
 
-    const state = { img: null, name: "painting" };
+    const state = { img: null, name: "painting", room: ROOMS[0], photo: null, offset: null, crop: null, rect: null };
+    const photoCache = new Map();
+    const scene = document.createElement("canvas");
+    const sctx = scene.getContext("2d");
 
     /* ---------- Controls ---------- */
-    $("frames").innerHTML = Object.entries(FRAMES).map(([key, f], i) =>
-      `<label><input type="radio" name="frame" value="${key}" ${key === "black" ? "checked" : ""} /><span class="chip">${f.label}</span></label>`).join("");
-    $("walls").innerHTML = WALLS.map(([c, name], i) =>
-      `<label title="${name}"><input type="radio" name="wall" value="${c}" ${i === 0 ? "checked" : ""} aria-label="${name}" /><span class="swatch" style="background:${c}"></span></label>`).join("");
+    $("frames").innerHTML = FRAME_GROUPS.map((g) =>
+      `<div class="fgroup">${g}</div>` + Object.entries(FRAMES).filter(([, f]) => (f.group || "Classic") === g).map(([key, f]) =>
+        `<label title="${f.label}"><input type="radio" name="frame" value="${key}" ${key === "black" ? "checked" : ""} aria-label="${f.label}" /><canvas width="168" height="168" data-frame="${key}"></canvas><span>${f.label}</span></label>`).join("")).join("");
 
-    $("walls").addEventListener("change", (e) => { $("wallColor").value = e.target.value; schedule(); });
-    $("wallColor").addEventListener("input", () => {
-      document.querySelectorAll('input[name="wall"]').forEach((r) => (r.checked = false));
-      schedule();
+    function customBands() {
+      const c = $("frameColor").value, finish = $("frameFinish").value;
+      const base = {
+        c,
+        metal: finish === "metallic" || finish === "brushed" ? 1 : 0,
+        scale: finish === "matte" ? 0.6 : finish === "gloss" ? 1.25 : 1,
+        tex: { wood: "grain", brushed: "brushed", metallic: "leaf" }[finish],
+        gloss: finish === "gloss",
+      };
+      return {
+        flat: [{ ...base, a: 0, b: 1, shape: "flat" }],
+        rounded: [{ ...base, a: 0, b: 1, shape: "convex" }],
+        scoop: [{ ...base, a: 0, b: 1, shape: "concave" }],
+        stepped: [{ ...base, a: 0, b: 0.4, shape: "convex" }, { ...base, a: 0.4, b: 0.5, shape: "lip", tex: null }, { ...base, a: 0.5, b: 1, shape: "bevel" }],
+        ornate: [{ ...base, a: 0, b: 0.15, shape: "convex", tex: null }, { ...base, a: 0.15, b: 0.85, shape: "convex", tex: "ornate" }, { ...base, a: 0.85, b: 1, shape: "bevel", tex: null }],
+      }[$("frameProfile").value];
+    }
+
+    function resolveFrame(key) {
+      const f = FRAMES[key];
+      if (f.custom) return { label: f.label, bands: customBands() };
+      if (f.sample) return state.sampleImg ? { label: f.label, sample: state.sampleImg } : null;
+      return f;
+    }
+
+    function drawThumb(key) {
+      const cv = document.querySelector(`canvas[data-frame="${key}"]`);
+      const t = cv.getContext("2d");
+      t.fillStyle = "#1f2a30";
+      t.fillRect(0, 0, 168, 168);
+      const fr = resolveFrame(key);
+      if (!fr || fr.kind === "none") {
+        t.fillStyle = "rgba(255,255,255,0.7)";
+        t.font = "600 22px system-ui, sans-serif";
+        t.textAlign = "center";
+        t.fillText(fr ? "None" : "Upload", 84, 92);
+        return;
+      }
+      t.fillStyle = "#e9e3d6";
+      t.fillRect(96, 96, 72, 72);
+      drawFrame(t, fr, 26, 26, 700, 700, 72);
+    }
+    Object.keys(FRAMES).forEach(drawThumb);
+
+    $("frames").addEventListener("change", (e) => {
+      const st = FRAMES[e.target.value];
+      if (st && st.cm) $("frameCm").value = st.cm;
+      $("customFrame").hidden = e.target.value !== "custom";
+      $("sampleFrame").hidden = e.target.value !== "sample";
+    });
+    $("customFrame").addEventListener("input", () => drawThumb("custom"));
+    $("customFrame").addEventListener("change", () => drawThumb("custom"));
+
+    function useSample(file) {
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => { state.sampleImg = img; drawThumb("sample"); schedule(); };
+      img.src = URL.createObjectURL(file);
+    }
+    $("sampleFile").addEventListener("change", (e) => useSample(e.target.files[0]));
+    const sdrop = $("sampleDrop");
+    ["dragenter", "dragover"].forEach((t) => sdrop.addEventListener(t, (e) => { e.preventDefault(); sdrop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((t) => sdrop.addEventListener(t, () => sdrop.classList.remove("over")));
+    sdrop.addEventListener("drop", (e) => { e.preventDefault(); useSample(e.dataTransfer.files[0]); });
+
+    const groups = [...new Set(ROOMS.map((r) => r.group))];
+    $("rooms").innerHTML = groups.map((g) => `<h3>${g}</h3><div class="rooms">` +
+      ROOMS.filter((r) => r.group === g).map((r) =>
+        `<label title="${r.label}"><input type="radio" name="room" value="${r.id}" ${r === state.room ? "checked" : ""} aria-label="${g}: ${r.label}" /><img src="rooms/thumbs/${r.id}.jpg" alt="" loading="lazy" /></label>`).join("") +
+      `</div>`).join("");
+
+    $("rooms").addEventListener("change", (e) => {
+      state.room = ROOMS.find((r) => r.id === e.target.value);
+      state.offset = null;
+      loadRoom();
     });
     document.querySelector(".controls").addEventListener("input", schedule);
     document.querySelector(".controls").addEventListener("change", schedule);
+    $("resetPos").addEventListener("click", () => { state.offset = null; schedule(); });
 
     function syncOutputs() {
       document.querySelectorAll("output[for]").forEach((o) => (o.textContent = $(o.htmlFor).value + " cm"));
-      const frame = document.querySelector('input[name="frame"]:checked').value;
-      $("frameCm").disabled = frame === "none";
+      $("frameCm").disabled = selectedFrame().kind === "none";
       $("matCm").disabled = !$("mat").value;
     }
+    const selectedFrame = () => resolveFrame(document.querySelector('input[name="frame"]:checked').value) || FRAMES.none;
 
-    /* ---------- Loading paintings ---------- */
-    function loadImage(src, name) {
+    /* ---------- Loading ---------- */
+    function loadRoom() {
+      const room = state.room;
+      const [name, id] = room.credit;
+      $("credit").innerHTML = `Room photo: <a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">${escapeHTML(name)}</a> on Unsplash`;
+      if (photoCache.has(room.id)) {
+        state.photo = photoCache.get(room.id);
+        schedule();
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        photoCache.set(room.id, img);
+        if (state.room === room) { state.photo = img; schedule(); }
+      };
+      img.src = `rooms/${room.id}.jpg`;
+    }
+
+    function loadArtwork(src, name) {
       const img = new Image();
       img.onload = () => {
         state.img = img;
         state.name = name || "painting";
+        state.offset = null;
         $("fileError").hidden = true;
         schedule();
       };
@@ -208,7 +388,7 @@
       if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
       state.objectUrl = URL.createObjectURL(file);
       $("existing").value = "";
-      loadImage(state.objectUrl, file.name.replace(/\.[^.]+$/, ""));
+      loadArtwork(state.objectUrl, file.name.replace(/\.[^.]+$/, ""));
     }
 
     $("file").addEventListener("change", (e) => useFile(e.target.files[0]));
@@ -228,8 +408,46 @@
       });
     $("existing").addEventListener("change", (e) => {
       const p = paintings[e.target.value];
-      if (p) loadImage("../" + p.image, p.title);
+      if (p) loadArtwork("../" + p.image, p.title);
     });
+
+    /* ---------- Layout ---------- */
+    // Pixels of wall to add above the photo so the artwork fits. Plain walls are
+    // extended by stretching the photo's top row, which keeps the light gradient.
+    function headroom(room, photo, ppc, h, bottom) {
+      if (room.extend === false) return 0;
+      const top = bottom - h;
+      const margin = 0.06 * photo.naturalHeight;
+      return Math.max(0, Math.ceil(margin - top));
+    }
+
+    function layout() {
+      const room = state.room, photo = state.photo;
+      const W = photo.naturalWidth;
+      const ppc = room.wpc * W;
+      const art = state.img || placeholder();
+      const frame = selectedFrame();
+      const widthCm = clamp(parseFloat($("widthCm").value) || 60, 5, 600);
+      const matCm = $("mat").value ? parseFloat($("matCm").value) : 0;
+      const frameCm = frame.kind === "none" ? 0 : parseFloat($("frameCm").value);
+      const w = (widthCm + 2 * (matCm + frameCm)) * ppc;
+      const artH = widthCm * (art.height / art.width);
+      const h = (artH + 2 * (matCm + frameCm)) * ppc;
+      const H0 = photo.naturalHeight;
+      const bottom0 = room.bottom != null ? room.bottom * H0 : room.furn * H0 - room.gap * ppc;
+      const ext = headroom(room, photo, ppc, h, bottom0);
+      const H = H0 + ext;
+      const bottom = bottom0 + ext;
+      let cx = room.x * W, by = bottom;
+      if (state.offset) { cx += state.offset[0]; by += state.offset[1]; }
+      return {
+        W, H, ext, ppc, art, frame, widthCm, artH,
+        x: cx - w / 2, y: by - h, w, h,
+        f: frameCm * ppc, m: matCm * ppc,
+        defaultBottom: bottom,
+        fits: by - h >= (ext ? 0 : room.top * H0) - 1 && cx - w / 2 >= 0 && cx + w / 2 <= W,
+      };
+    }
 
     /* ---------- Rendering ---------- */
     let pending = false;
@@ -240,398 +458,442 @@
     }
 
     function render() {
-      const [W, H, wallCm] = FORMATS[$("format").value];
-      canvas.width = W;
-      canvas.height = H;
-      const room = $("room").value;
-      const wall = $("wallColor").value;
-      const floorY = room === "wall" ? H : Math.round(H * (H > W ? 0.8 : 0.84));
-      const rand = rng(7);
+      if (!state.photo) return;
+      const L = layout();
+      scene.width = L.W;
+      scene.height = L.H;
+      if (L.ext) {
+        // build the extra wall from a heavily averaged sample of the photo's top edge, so only the
+        // broad light gradient carries over (not noise), darkening slightly towards the ceiling
+        const strip = document.createElement("canvas");
+        strip.width = 24;
+        strip.height = 1;
+        const st = strip.getContext("2d");
+        st.imageSmoothingQuality = "high";
+        st.drawImage(state.photo, 0, 0, L.W, Math.max(4, Math.round(L.H * 0.04)), 0, 0, 24, 1);
+        sctx.imageSmoothingQuality = "high";
+        sctx.drawImage(strip, 0, 0, 24, 1, -L.W / 48, 0, L.W + L.W / 24, L.ext + 2);
+        const g = sctx.createLinearGradient(0, 0, 0, L.ext);
+        g.addColorStop(0, "rgba(0,0,0,0.08)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, L.W, L.ext);
+        state.wallStrip = strip;
+      }
+      sctx.drawImage(state.photo, 0, L.ext);
+      if (L.ext) {
+        // fade the averaged wall a little way into the photo so there's no visible seam
+        const fade = Math.round(L.H * 0.05), slices = 12;
+        for (let i = 0; i < slices; i++) {
+          sctx.globalAlpha = 1 - (i + 0.5) / slices;
+          const y = L.ext + (fade * i) / slices;
+          sctx.drawImage(state.wallStrip, 0, 0, 24, 1, -L.W / 48, y, L.W + L.W / 24, fade / slices + 1);
+        }
+        sctx.globalAlpha = 1;
+      }
 
-      const art = state.img || placeholder();
-      const frameKey = document.querySelector('input[name="frame"]:checked').value;
-      const frame = FRAMES[frameKey];
-      const widthCm = clamp(parseFloat($("widthCm").value) || 60, 5, 600);
+      const lightMap = sampleWallLight(L);
+      drawArtwork(sctx, L);
+      applyLight(sctx, L, lightMap);
+      state.rect = L;
+
+      // crop for the chosen shape, centred on the artwork's default spot so dragging doesn't move the frame
+      const fmt = $("format").value;
+      let crop = { x: 0, y: 0, w: L.W, h: L.H };
+      if (fmt !== "original") {
+        const ratio = parseFloat(fmt); // height / width
+        let cw = L.W, ch = cw * ratio;
+        if (ch > L.H) { ch = L.H; cw = ch / ratio; }
+        const cx = state.room.x * L.W;
+        const cy = L.defaultBottom - L.h / 2 + (L.H - L.defaultBottom) * 0.15;
+        crop = { x: clamp(cx - cw / 2, 0, L.W - cw), y: clamp(cy - ch / 2, 0, L.H - ch), w: cw, h: ch };
+      }
+      state.crop = crop;
+      canvas.width = Math.round(crop.w);
+      canvas.height = Math.round(crop.h);
+      ctx.drawImage(scene, crop.x, crop.y, crop.w, crop.h, 0, 0, canvas.width, canvas.height);
+
+      const shownH = L.artH;
+      const framed = L.f || L.m;
+      $("sizeNote").textContent = `Shown at ${Math.round(L.widthCm)} × ${Math.round(shownH)} cm` +
+        (framed ? `, ${Math.round(L.w / L.ppc)} × ${Math.round(L.h / L.ppc)} cm with frame` : "") +
+        (L.fits ? "." : ". Too large for this view; try a smaller size or another room.");
+      $("sizeNote").classList.toggle("warn", !L.fits);
+    }
+
+    // Measure how light falls across the wall behind the artwork, so the painting
+    // picks up the same gradient (darker corners, window light, lamp glow).
+    function sampleWallLight(L) {
+      const N = 8;
+      const x0 = Math.max(0, Math.floor(L.x)), y0 = Math.max(0, Math.floor(L.y));
+      const x1 = Math.min(L.W, Math.ceil(L.x + L.w)), y1 = Math.min(L.H, Math.ceil(L.y + L.h));
+      if (x1 - x0 < 2 || y1 - y0 < 2) return null;
+      const data = sctx.getImageData(x0, y0, x1 - x0, y1 - y0);
+      const grid = new Float32Array(N * N), count = new Float32Array(N * N);
+      const step = Math.max(1, Math.floor(Math.min(data.width, data.height) / 64));
+      for (let y = 0; y < data.height; y += step) {
+        for (let x = 0; x < data.width; x += step) {
+          const i = (y * data.width + x) * 4;
+          const lum = 0.2126 * data.data[i] + 0.7152 * data.data[i + 1] + 0.0722 * data.data[i + 2];
+          const cell = Math.min(N - 1, Math.floor((y / data.height) * N)) * N + Math.min(N - 1, Math.floor((x / data.width) * N));
+          grid[cell] += lum;
+          count[cell]++;
+        }
+      }
+      let max = 0;
+      for (let k = 0; k < grid.length; k++) { grid[k] = count[k] ? grid[k] / count[k] : 0; max = Math.max(max, grid[k]); }
+      if (!max) return null;
+      const map = document.createElement("canvas");
+      map.width = map.height = N;
+      const m = map.getContext("2d");
+      const img = m.createImageData(N, N);
+      const exposure = state.room.exposure || 1;
+      for (let k = 0; k < grid.length; k++) {
+        // keep the gradient but not the wall colour itself; cap the darkening
+        const v = Math.round(255 * clamp(0.72 + 0.28 * (grid[k] / max), 0.72, 1) * exposure);
+        img.data[k * 4] = img.data[k * 4 + 1] = img.data[k * 4 + 2] = v;
+        img.data[k * 4 + 3] = 255;
+      }
+      m.putImageData(img, 0, 0);
+      return { canvas: map, x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
+
+    function applyLight(c, L, map) {
+      if (!map) return;
+      c.save();
+      c.beginPath();
+      c.rect(L.x, L.y, L.w, L.h);
+      c.clip();
+      c.globalCompositeOperation = "multiply";
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = "high";
+      c.drawImage(map.canvas, map.x, map.y, map.w, map.h);
+      c.restore();
+    }
+
+    /* ---------- Artwork & frame ---------- */
+    function drawArtwork(c, L) {
+      const { x, y, w, h, f, m, ppc, art, frame } = L;
       const matColor = $("mat").value;
-      const matCm = matColor ? parseFloat($("matCm").value) : 0;
-      const frameCm = frame.kind === "none" ? 0 : parseFloat($("frameCm").value);
-      const outerWcm = widthCm + 2 * (matCm + frameCm);
-      const outerHcm = widthCm * (art.height / art.width) + 2 * (matCm + frameCm);
+      const dir = state.room.light || 1;
+      const depth = frame.kind === "none" ? 1.5 : 2.5; // cm the piece stands off the wall
 
-      // Hang the piece at a natural height above the furniture, or centred on a bare wall.
-      const furnitureTop = { sofa: 86, console: 80, bed: 120, wall: 0 }[room];
-      const gap = { sofa: 22, console: 28, bed: 20, wall: 0 }[room];
+      // soft contact shadow + longer cast shadow on the wall
+      c.save();
+      c.shadowColor = "rgba(0,0,0,0.28)";
+      c.shadowBlur = depth * 3 * ppc;
+      c.shadowOffsetX = dir * depth * 0.6 * ppc;
+      c.shadowOffsetY = depth * 1.4 * ppc;
+      c.fillStyle = "#000";
+      c.fillRect(x, y, w, h);
+      c.restore();
+      c.save();
+      c.shadowColor = "rgba(0,0,0,0.35)";
+      c.shadowBlur = 0.8 * ppc;
+      c.shadowOffsetY = 0.3 * ppc;
+      c.fillStyle = "#000";
+      c.fillRect(x, y, w, h);
+      c.restore();
 
-      // pixels per centimetre; zoom out when the artwork wouldn't fit on the visible wall
-      let ppc = W / wallCm;
-      const neededHcm = room === "wall" ? outerHcm * 1.25 : furnitureTop + gap + outerHcm + 18;
-      const neededWcm = outerWcm * 1.3;
-      ppc = Math.min(ppc, floorY / neededHcm, W / neededWcm);
-
-      drawWall(wall, $("texture").value, W, floorY, ppc, rand);
-      if (room !== "wall") drawFloor(W, H, floorY, ppc);
-
-      const artW = widthCm * ppc;
-      const artH = artW * (art.height / art.width);
-      const matW = matCm * ppc;
-      const frameW = frameCm * ppc;
-      const outerW = outerWcm * ppc;
-      const outerH = outerHcm * ppc;
-      const top = room === "wall" ? (floorY - outerH) / 2 : floorY - (furnitureTop + gap) * ppc - outerH;
-      const left = (W - outerW) / 2;
-
-      if ($("spotlight").checked) drawPictureLight(left, top, outerW, outerH, ppc, W, floorY);
-      drawArtwork(art, frame, left, top, outerW, outerH, frameW, matW, matColor, ppc);
-      if ($("spotlight").checked) drawLampFixture(W / 2, top, outerW, ppc, frame);
-
-      if (room === "sofa") drawSofa(W / 2, floorY, ppc, wall);
-      if (room === "console") drawConsole(W / 2, floorY, ppc);
-      if (room === "bed") drawBed(W / 2, floorY, ppc, wall);
-
-      const shownH = artH / ppc;
-      $("sizeNote").textContent = `Shown at ${Math.round(widthCm)} × ${Math.round(shownH)} cm` +
-        (frameW || matW ? `, ${Math.round(outerW / ppc)} × ${Math.round(outerH / ppc)} cm with frame` : "") + ".";
-    }
-
-    /* ---------- Wall & floor ---------- */
-    function drawWall(color, texture, W, floorY, ppc, rand) {
-      ctx.fillStyle = color;
-      ctx.fillRect(0, 0, W, floorY);
-
-      if (texture === "plaster") {
-        const tile = document.createElement("canvas");
-        tile.width = tile.height = 256;
-        const t = tile.getContext("2d");
-        for (let i = 0; i < 7000; i++) {
-          t.fillStyle = rand() < 0.5 ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.06)";
-          t.fillRect(rand() * 256, rand() * 256, 1 + rand() * 2, 1 + rand() * 2);
-        }
-        ctx.fillStyle = ctx.createPattern(tile, "repeat");
-        ctx.fillRect(0, 0, W, floorY);
-        for (let i = 0; i < 70; i++) {
-          const x = rand() * W, y = rand() * floorY, r = (20 + rand() * 60) * ppc;
-          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0, rand() < 0.5 ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.045)");
-          g.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = g;
-          ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
-        }
-      } else if (texture === "brick") {
-        const bw = 21.5 * ppc, bh = 6.5 * ppc, m = 1 * ppc;
-        ctx.fillStyle = shade(color, 0.28);
-        ctx.fillRect(0, 0, W, floorY);
-        for (let row = 0, y = floorY - bh - m; y > -bh; row++, y -= bh + m) {
-          for (let x = row % 2 ? -bw / 2 : 0; x < W; x += bw + m) {
-            ctx.fillStyle = shade(color, (rand() - 0.5) * 0.16);
-            roundRect(x, y, bw, bh, ppc * 0.6);
-            ctx.fill();
-          }
-        }
-      } else if (texture === "panels") {
-        const pw = 16 * ppc;
-        for (let x = 0, i = 0; x < W; x += pw, i++) {
-          ctx.fillStyle = shade(color, (rand() - 0.5) * 0.06);
-          ctx.fillRect(x, 0, pw, floorY);
-          ctx.fillStyle = shade(color, -0.22);
-          ctx.fillRect(x, 0, Math.max(2, 0.35 * ppc), floorY);
-          ctx.fillStyle = shade(color, 0.12);
-          ctx.fillRect(x + 0.35 * ppc, 0, Math.max(1, 0.2 * ppc), floorY);
-        }
-      }
-
-      // soft room light: brighter in the middle, darker towards the corners
-      const v = ctx.createRadialGradient(W / 2, floorY * 0.35, 0, W / 2, floorY * 0.35, Math.max(W, floorY) * 0.85);
-      v.addColorStop(0, "rgba(255,255,255,0.10)");
-      v.addColorStop(1, "rgba(0,0,0,0.22)");
-      ctx.fillStyle = v;
-      ctx.fillRect(0, 0, W, floorY);
-    }
-
-    function drawFloor(W, H, floorY, ppc) {
-      const g = ctx.createLinearGradient(0, floorY, 0, H);
-      g.addColorStop(0, "#8a6040");
-      g.addColorStop(1, "#b48760");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, floorY, W, H - floorY);
-      ctx.strokeStyle = "rgba(60,35,20,0.35)";
-      ctx.lineWidth = Math.max(1, 0.15 * ppc);
-      const rows = 7;
-      for (let i = 1; i <= rows; i++) {
-        const y = floorY + (H - floorY) * Math.pow(i / rows, 1.5);
-        line(0, y, W, y);
-        const prevY = floorY + (H - floorY) * Math.pow((i - 1) / rows, 1.5);
-        const step = 120 * ppc;
-        for (let x = (i % 2) * step / 2; x < W; x += step) line(x, prevY, x, y);
-      }
-      // skirting board and its shadow
-      const sk = 10 * ppc;
-      const s = ctx.createLinearGradient(0, floorY - sk - 3 * ppc, 0, floorY - sk);
-      s.addColorStop(0, "rgba(0,0,0,0)");
-      s.addColorStop(1, "rgba(0,0,0,0.12)");
-      ctx.fillStyle = s;
-      ctx.fillRect(0, floorY - sk - 3 * ppc, W, 3 * ppc);
-      ctx.fillStyle = "#f2efe8";
-      ctx.fillRect(0, floorY - sk, W, sk);
-      ctx.fillStyle = "rgba(0,0,0,0.08)";
-      ctx.fillRect(0, floorY - sk, W, Math.max(1, 0.4 * ppc));
-    }
-
-    /* ---------- Artwork ---------- */
-    function drawArtwork(art, frame, x, y, w, h, f, m, matColor, ppc) {
-      // shadow cast on the wall
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.38)";
-      ctx.shadowBlur = 4 * ppc;
-      ctx.shadowOffsetX = 0.6 * ppc;
-      ctx.shadowOffsetY = 2.2 * ppc;
-      ctx.fillStyle = "#222";
-      ctx.fillRect(x, y, w, h);
-      ctx.restore();
-
-      if (f > 0) drawFrame(frame, x, y, w, h, f);
+      if (f > 0) drawFrame(c, frame, x, y, w, h, f);
 
       const mx = x + f, my = y + f, mw = w - 2 * f, mh = h - 2 * f;
       if (m > 0) {
-        ctx.fillStyle = matColor;
-        ctx.fillRect(mx, my, mw, mh);
-        // shadow from the frame onto the mat
-        if (f > 0) insetShadow(mx, my, mw, mh, 1.2 * ppc, 0.25);
+        c.fillStyle = matColor;
+        c.fillRect(mx, my, mw, mh);
+        if (f > 0) insetShadow(c, mx, my, mw, mh, 0.8 * ppc, 0.28);
       }
 
       const ax = mx + m, ay = my + m, aw = mw - 2 * m, ah = mh - 2 * m;
-      ctx.drawImage(art, ax, ay, aw, ah);
+      c.imageSmoothingQuality = "high";
+      c.drawImage(art, ax, ay, aw, ah);
 
       if (m > 0) {
-        // bevelled cut edge of the mat
-        ctx.strokeStyle = matColor === "#1c1c1c" ? "#f4f1ea" : "rgba(255,255,255,0.9)";
-        ctx.lineWidth = Math.max(1, 0.25 * ppc);
-        ctx.strokeRect(ax - ctx.lineWidth / 2, ay - ctx.lineWidth / 2, aw + ctx.lineWidth, ah + ctx.lineWidth);
-        insetShadow(ax, ay, aw, ah, 0.5 * ppc, 0.18);
+        const bevel = Math.max(1, 0.3 * ppc);
+        c.strokeStyle = matColor === "#1c1c1c" ? "#f4f1ea" : "rgba(255,255,255,0.95)";
+        c.lineWidth = bevel;
+        c.strokeRect(ax - bevel / 2, ay - bevel / 2, aw + bevel, ah + bevel);
+        insetShadow(c, ax, ay, aw, ah, 0.4 * ppc, 0.2);
       } else if (f > 0) {
-        insetShadow(ax, ay, aw, ah, 1 * ppc, 0.3);
+        insetShadow(c, ax, ay, aw, ah, 0.6 * ppc, 0.32);
       } else {
-        // unframed canvas: hint at the stretched edge
-        ctx.fillStyle = "rgba(0,0,0,0.18)";
-        ctx.fillRect(ax + aw - 0.4 * ppc, ay, 0.4 * ppc, ah);
-        ctx.fillRect(ax, ay + ah - 0.4 * ppc, aw, 0.4 * ppc);
+        // unframed canvas: a sliver of the wrapped edge
+        c.fillStyle = "rgba(0,0,0,0.22)";
+        c.fillRect(ax + aw - 0.35 * ppc, ay, 0.35 * ppc, ah);
+        c.fillRect(ax, ay + ah - 0.35 * ppc, aw, 0.35 * ppc);
       }
+
+      // faint glaze sheen, strongest towards the light
+      const g = c.createLinearGradient(ax + (dir > 0 ? 0 : aw), ay, ax + (dir > 0 ? aw : 0), ay + ah);
+      g.addColorStop(0, "rgba(255,255,255,0.06)");
+      g.addColorStop(0.5, "rgba(255,255,255,0)");
+      c.fillStyle = g;
+      c.fillRect(ax, ay, aw, ah);
     }
 
-    function drawFrame(frame, x, y, w, h, f) {
+    /* Each side is drawn in its own coordinates: u runs along the side (0..len), v runs
+       from the outer edge inward (0..f). The clip makes the mitred corners. */
+    function drawFrame(c, frame, x, y, w, h, f) {
+      const dir = (state.room && state.room.light) || 1;
       const sides = [
-        { pts: [[x, y], [x + w, y], [x + w - f, y + f], [x + f, y + f]], light: 0.14, from: [x, y], to: [x, y + f], dir: "h" },
-        { pts: [[x + w, y], [x + w, y + h], [x + w - f, y + h - f], [x + w - f, y + f]], light: -0.1, from: [x + w, y], to: [x + w - f, y], dir: "v" },
-        { pts: [[x, y + h], [x + w, y + h], [x + w - f, y + h - f], [x + f, y + h - f]], light: -0.2, from: [x, y + h], to: [x, y + h - f], dir: "h" },
-        { pts: [[x, y], [x + f, y + f], [x + f, y + h - f], [x, y + h]], light: 0.05, from: [x, y], to: [x + f, y], dir: "v" },
+        { tx: x, ty: y, rot: 0, len: w, light: 0.14 },
+        { tx: x + w, ty: y, rot: Math.PI / 2, len: h, light: dir > 0 ? -0.1 : 0.06 },
+        { tx: x + w, ty: y + h, rot: Math.PI, len: w, light: -0.2 },
+        { tx: x, ty: y + h, rot: -Math.PI / 2, len: h, light: dir > 0 ? 0.06 : -0.1 },
       ];
-      const rand = rng(11);
-      for (const s of sides) {
-        ctx.save();
-        poly(s.pts);
-        ctx.clip();
-        if (frame.kind === "gold") {
-          const g = ctx.createLinearGradient(s.from[0], s.from[1], s.to[0], s.to[1]);
-          g.addColorStop(0, "#6e4f18");
-          g.addColorStop(0.18, "#d9b45a");
-          g.addColorStop(0.42, "#8d6a26");
-          g.addColorStop(0.62, "#f3db8f");
-          g.addColorStop(0.85, "#b08a37");
-          g.addColorStop(1, "#5d4214");
-          ctx.fillStyle = g;
-        } else {
-          ctx.fillStyle = frame.color;
-        }
-        ctx.fillRect(x, y, w, h);
+      sides.forEach((s, i) => {
+        c.save();
+        c.translate(s.tx, s.ty);
+        c.rotate(s.rot);
+        poly(c, [[0, 0], [s.len, 0], [s.len - f, f], [f, f]]);
+        c.clip();
+        if (frame.sample) drawSample(c, frame.sample, s.len, f);
+        else frame.bands.forEach((b, j) => drawBand(c, b, s.len, f, rng(31 + i * 7 + j * 101)));
+        c.fillStyle = s.light > 0 ? `rgba(255,255,255,${s.light})` : `rgba(0,0,0,${-s.light})`;
+        c.fillRect(0, 0, s.len, f);
+        // mitre seam
+        c.strokeStyle = "rgba(0,0,0,0.22)";
+        c.lineWidth = Math.max(0.6, f * 0.012);
+        c.beginPath();
+        c.moveTo(0, 0); c.lineTo(f, f);
+        c.stroke();
+        c.restore();
+      });
+      c.lineWidth = Math.max(1, f * 0.03);
+      c.strokeStyle = "rgba(0,0,0,0.35)";
+      c.strokeRect(x + c.lineWidth / 2, y + c.lineWidth / 2, w - c.lineWidth, h - c.lineWidth);
+    }
 
-        if (frame.kind === "wood") {
-          ctx.strokeStyle = frame.grain;
-          for (let i = 0; i < 60; i++) {
-            ctx.globalAlpha = 0.12 + rand() * 0.18;
-            ctx.lineWidth = 0.5 + rand() * 1.5;
-            const off = rand() * f;
-            ctx.beginPath();
-            if (s.dir === "h") {
-              const yy = Math.min(s.from[1], s.to[1]) + off;
-              ctx.moveTo(x, yy);
-              for (let xx = x; xx <= x + w; xx += 40) ctx.lineTo(xx, yy + Math.sin(xx / 90 + i) * f * 0.04);
-            } else {
-              const xx = Math.min(s.from[0], s.to[0]) + off;
-              ctx.moveTo(xx, y);
-              for (let yy = y; yy <= y + h; yy += 40) ctx.lineTo(xx + Math.sin(yy / 90 + i) * f * 0.04, yy);
-            }
-            ctx.stroke();
-          }
-          ctx.globalAlpha = 1;
-        }
+    function drawSample(c, img, len, f) {
+      const tw = img.width * (f / img.height);
+      for (let u = 0; u < len; u += tw) c.drawImage(img, u, 0, tw + 0.5, f);
+    }
 
-        if (frame.ornate) {
-          // beaded moulding along the middle of each side
-          const r = f * 0.11, step = f * 0.32;
-          const inner = 0.55;
-          ctx.fillStyle = "#f6e3a2";
-          ctx.shadowColor = "rgba(60,40,0,0.6)";
-          ctx.shadowBlur = r * 0.8;
-          ctx.shadowOffsetY = r * 0.3;
-          if (s.dir === "h") {
-            const yy = s.from[1] + (s.to[1] - s.from[1]) * inner;
-            for (let xx = x + f * 0.5; xx < x + w - f * 0.5; xx += step) dot(xx, yy, r);
-          } else {
-            const xx = s.from[0] + (s.to[0] - s.from[0]) * inner;
-            for (let yy = y + f * 0.5; yy < y + h - f * 0.5; yy += step) dot(xx, yy, r);
-          }
-          ctx.shadowColor = "transparent";
-        }
-
-        ctx.fillStyle = s.light > 0 ? `rgba(255,255,255,${s.light})` : `rgba(0,0,0,${-s.light})`;
-        ctx.fillRect(x, y, w, h);
-        ctx.restore();
+    function drawBand(c, b, len, f, rand) {
+      const v0 = b.a * f, v1 = b.b * f, bh = Math.max(0.5, v1 - v0);
+      c.fillStyle = b.c;
+      c.fillRect(0, v0, len, bh);
+      if (b.c2) {
+        // gilded edge fading into a second finish, e.g. gold into walnut
+        const g = c.createLinearGradient(0, v0, 0, v1);
+        g.addColorStop(0.15, hexA(b.c2, 0));
+        g.addColorStop(0.6, hexA(b.c2, 1));
+        c.fillStyle = g;
+        c.fillRect(0, v0, len, bh);
       }
-      // crisp outer edge and inner lip
-      ctx.lineWidth = Math.max(1, f * 0.04);
-      ctx.strokeStyle = "rgba(0,0,0,0.35)";
-      ctx.strokeRect(x + ctx.lineWidth / 2, y + ctx.lineWidth / 2, w - ctx.lineWidth, h - ctx.lineWidth);
-      ctx.strokeStyle = frame.kind === "gold" ? "rgba(255,240,190,0.7)" : "rgba(255,255,255,0.18)";
-      ctx.strokeRect(x + f * 0.9, y + f * 0.9, w - f * 1.8, h - f * 1.8);
-    }
 
-    function drawPictureLight(x, y, w, h, ppc, W, floorY) {
-      const cx = x + w / 2, cy = y + h * 0.25;
-      const r = Math.max(w, h) * 0.95;
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-      g.addColorStop(0, "rgba(255,236,200,0.30)");
-      g.addColorStop(0.6, "rgba(255,236,200,0.10)");
-      g.addColorStop(1, "rgba(255,236,200,0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, floorY);
-    }
+      drawTexture(c, b, len, v0, bh, rand);
 
-    function drawLampFixture(cx, top, outerW, ppc, frame) {
-      const lw = Math.min(outerW * 0.45, 60 * ppc);
-      const ly = top - 7 * ppc;
-      ctx.fillStyle = frame.kind === "gold" || frame.kind === "wood" ? "#a8853c" : "#2a2a2a";
-      ctx.fillRect(cx - 0.8 * ppc, ly, 1.6 * ppc, 7 * ppc);
-      roundRect(cx - lw / 2, ly - 2.4 * ppc, lw, 3.6 * ppc, 1.8 * ppc);
-      ctx.fill();
-      const g = ctx.createLinearGradient(0, ly + 1.2 * ppc, 0, ly + 9 * ppc);
-      g.addColorStop(0, "rgba(255,240,205,0.55)");
-      g.addColorStop(1, "rgba(255,240,205,0)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(cx - lw / 2, ly + 1.2 * ppc);
-      ctx.lineTo(cx + lw / 2, ly + 1.2 * ppc);
-      ctx.lineTo(cx + lw / 2 + 12 * ppc, ly + 12 * ppc);
-      ctx.lineTo(cx - lw / 2 - 12 * ppc, ly + 12 * ppc);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    /* ---------- Furniture (sizes in cm, heights measured up from the floor) ---------- */
-    function block(cx, floorY, ppc, x1, x2, h1, h2, r, fill) {
-      roundRect(cx + x1 * ppc, floorY - h2 * ppc, (x2 - x1) * ppc, (h2 - h1) * ppc, r * ppc);
-      ctx.fillStyle = fill;
-      ctx.fill();
-    }
-    function verticalShade(cx, floorY, ppc, x1, x2, h1, h2, r, color) {
-      const g = ctx.createLinearGradient(0, floorY - h2 * ppc, 0, floorY - h1 * ppc);
-      g.addColorStop(0, shade(color, 0.1));
-      g.addColorStop(1, shade(color, -0.14));
-      block(cx, floorY, ppc, x1, x2, h1, h2, r, g);
-    }
-    function floorShadow(cx, floorY, ppc, half) {
-      const g = ctx.createRadialGradient(cx, floorY, 0, cx, floorY, half * ppc);
-      g.addColorStop(0, "rgba(0,0,0,0.35)");
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.save();
-      ctx.scale(1, 0.12);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(cx, floorY / 0.12, half * ppc, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawSofa(cx, floorY, ppc, wall) {
-      const c = luminance(wall) < 0.35 ? "#cbbfab" : "#7f7a70";
-      floorShadow(cx, floorY, ppc, 125);
-      ctx.fillStyle = "#3b2a1c";
-      [-98, 92].forEach((x) => block(cx, floorY, ppc, x, x + 6, 0, 13, 1, "#3b2a1c"));
-      verticalShade(cx, floorY, ppc, -96, 96, 46, 86, 9, shade(c, -0.04));               // back
-      [-88, 0].forEach((x) => verticalShade(cx, floorY, ppc, x + 2, x + 86, 48, 82, 8, c)); // back cushions
-      verticalShade(cx, floorY, ppc, -105, 105, 12, 42, 6, shade(c, -0.08));             // base
-      [-86, 0].forEach((x) => verticalShade(cx, floorY, ppc, x + 1, x + 85, 38, 50, 5, shade(c, 0.05))); // seat cushions
-      verticalShade(cx, floorY, ppc, -108, -84, 12, 64, 9, c);                           // arms
-      verticalShade(cx, floorY, ppc, 84, 108, 12, 64, 9, c);
-      // cushions in an accent colour
-      [[-80, -1, "#b5553c"], [80, 1, "#d6a548"]].forEach(([x, dir, col]) => {
-        ctx.save();
-        ctx.translate(cx + x * ppc, floorY - 62 * ppc);
-        ctx.rotate(dir * 0.12);
-        const g = ctx.createLinearGradient(0, -20 * ppc, 0, 20 * ppc);
-        g.addColorStop(0, shade(col, 0.12));
-        g.addColorStop(1, shade(col, -0.15));
-        ctx.fillStyle = g;
-        roundRect(-20 * ppc, -20 * ppc, 40 * ppc, 40 * ppc, 8 * ppc);
-        ctx.fill();
-        ctx.restore();
-      });
-    }
-
-    function drawConsole(cx, floorY, ppc) {
-      const wood = "#5a3b26";
-      floorShadow(cx, floorY, ppc, 70);
-      [-58, 54].forEach((x) => verticalShade(cx, floorY, ppc, x, x + 4, 0, 76, 0.5, shade(wood, -0.1)));
-      verticalShade(cx, floorY, ppc, -56, 56, 14, 17, 0.5, wood);           // lower shelf
-      verticalShade(cx, floorY, ppc, -62, 62, 76, 80, 0.8, shade(wood, 0.08)); // top
-      // basket on the shelf
-      verticalShade(cx, floorY, ppc, -42, -12, 17, 38, 3, "#b08d5b");
-      // books
-      [["#2f4858", 0], ["#b5553c", 4], ["#e0d6c2", 8]].forEach(([col, h], i) =>
-        verticalShade(cx, floorY, ppc, -46 + i * 2, -14 - i, 80 + h, 84 + h, 0.5, col));
-      // vase with stems
-      const vx = cx + 36 * ppc, base = floorY - 80 * ppc;
-      ctx.strokeStyle = "#5d6b45";
-      ctx.lineWidth = Math.max(2, 0.6 * ppc);
-      [[-10, 52], [-3, 62], [5, 58], [12, 47]].forEach(([dx, hgt]) => {
-        ctx.beginPath();
-        ctx.moveTo(vx, base - 18 * ppc);
-        ctx.quadraticCurveTo(vx + dx * 0.3 * ppc, base - (hgt * 0.6) * ppc, vx + dx * ppc, base - hgt * ppc);
-        ctx.stroke();
-        ctx.fillStyle = "#71825a";
-        for (let k = 0; k < 4; k++) dot(vx + dx * ppc * (0.5 + k * 0.15), base - hgt * ppc * (0.55 + k * 0.12), 1.8 * ppc);
-      });
-      const g = ctx.createLinearGradient(vx - 8 * ppc, 0, vx + 8 * ppc, 0);
-      g.addColorStop(0, "#d9d2c4");
-      g.addColorStop(0.5, "#f4f0e8");
-      g.addColorStop(1, "#bfb6a6");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(vx - 4 * ppc, base - 22 * ppc);
-      ctx.bezierCurveTo(vx - 12 * ppc, base - 14 * ppc, vx - 9 * ppc, base, vx - 5 * ppc, base);
-      ctx.lineTo(vx + 5 * ppc, base);
-      ctx.bezierCurveTo(vx + 9 * ppc, base, vx + 12 * ppc, base - 14 * ppc, vx + 4 * ppc, base - 22 * ppc);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    function drawBed(cx, floorY, ppc, wall) {
-      const head = luminance(wall) < 0.35 ? "#d9cdb8" : "#6b5a49";
-      floorShadow(cx, floorY, ppc, 110);
-      verticalShade(cx, floorY, ppc, -95, 95, 0, 120, 6, head);                 // headboard
-      for (let i = -3; i <= 3; i++) {                                         // channel tufting
-        ctx.fillStyle = "rgba(0,0,0,0.12)";
-        ctx.fillRect(cx + i * 25 * ppc, floorY - 112 * ppc, Math.max(1, 0.5 * ppc), 70 * ppc);
+      // profile shading across the band; metal exaggerates it and adds a specular line
+      const k = (b.scale || 1) * (1 + (b.metal || 0) * 0.7);
+      const g = c.createLinearGradient(0, v0, 0, v1);
+      for (const [t, val] of PROFILES[b.shape] || PROFILES.flat) {
+        const v = clamp(val * k, -0.75, 0.75);
+        g.addColorStop(t, v >= 0 ? `rgba(255,250,235,${v})` : `rgba(20,12,0,${-v})`);
       }
-      verticalShade(cx, floorY, ppc, -92, 92, 8, 50, 4, "#efeae0");            // mattress + duvet
-      [[-75, "#f7f4ee"], [5, "#f7f4ee"], [-40, "#b5553c"], [30, "#d6a548"]].forEach(([x, col], i) =>
-        verticalShade(cx, floorY, ppc, x, x + (i < 2 ? 70 : 32), 48, i < 2 ? 78 : 72, 7, col));
-      verticalShade(cx, floorY, ppc, -95, 95, 0, 30, 3, shade(head, -0.1));      // bed base
-      // bedside lamps
-      [-128, 112].forEach((x) => {
-        verticalShade(cx, floorY, ppc, x, x + 16, 0, 55, 1, "#5a3b26");
-        verticalShade(cx, floorY, ppc, x + 6, x + 10, 55, 75, 0.5, "#2a2a2a");
-        verticalShade(cx, floorY, ppc, x - 2, x + 18, 75, 92, 3, "#efe3c8");
-      });
+      c.fillStyle = g;
+      c.fillRect(0, v0, len, bh);
+      if (b.metal || b.gloss) {
+        const peak = { convex: 0.3, concave: 0.85, bevel: 0.1, lip: 0.1, flat: 0.5 }[b.shape] ?? 0.5;
+        const sg = c.createLinearGradient(0, v0, 0, v1);
+        const a = (b.gloss ? 0.4 : 0.32 * b.metal) * (1 - (b.aged || 0) * 0.6);
+        sg.addColorStop(clamp(peak - 0.12, 0, 1), "rgba(255,255,240,0)");
+        sg.addColorStop(peak, `rgba(255,255,240,${a})`);
+        sg.addColorStop(clamp(peak + 0.12, 0, 1), "rgba(255,255,240,0)");
+        c.fillStyle = sg;
+        c.fillRect(0, v0, len, bh);
+      }
+      // thin dark line where bands meet
+      if (b.a > 0) {
+        c.fillStyle = "rgba(0,0,0,0.28)";
+        c.fillRect(0, v0, len, Math.max(0.5, f * 0.008));
+      }
+      if (b.aged) age(c, b, len, v0, bh, rand);
     }
+
+    /* Age a band: warm toning, grime settled at the edges of the band (the recesses),
+       gilding rubbed through to red bole on metal, and scattered specks. */
+    function age(c, b, len, v0, bh, rand) {
+      const k = b.aged;
+      c.save();
+      c.beginPath();
+      c.rect(0, v0, len, bh);
+      c.clip();
+      c.globalCompositeOperation = "multiply";
+      c.fillStyle = `rgba(170,140,95,${0.45 * k})`;
+      c.fillRect(0, v0, len, bh);
+      c.globalCompositeOperation = "source-over";
+      for (const edge of [v0, v0 + bh]) {
+        const g = c.createLinearGradient(0, edge, 0, edge + (edge === v0 ? 1 : -1) * bh * 0.35);
+        g.addColorStop(0, `rgba(35,22,8,${0.35 * k})`);
+        g.addColorStop(1, "rgba(35,22,8,0)");
+        c.fillStyle = g;
+        c.fillRect(0, v0, len, bh);
+      }
+      const n = Math.min(900, (len * bh) / 260) * k;
+      for (let i = 0; i < n; i++) {
+        const u = rand() * len, v = v0 + rand() * bh, r = bh * (0.01 + rand() * 0.035);
+        const t = rand();
+        if (b.metal && t < 0.3) c.fillStyle = `rgba(120,45,25,${0.25 + rand() * 0.25})`;
+        else if (t < 0.85) c.fillStyle = `rgba(30,18,6,${0.08 + rand() * 0.16})`;
+        else c.fillStyle = `rgba(255,240,200,${0.1 + rand() * 0.15})`;
+        c.beginPath();
+        c.ellipse(u, v, r * (1 + rand() * 2.5), r, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    }
+
+    function drawTexture(c, b, len, v0, bh, rand) {
+      const tex = b.tex;
+      if (!tex) return;
+      c.save();
+      c.beginPath();
+      c.rect(0, v0, len, bh);
+      c.clip();
+      if (tex === "grain") {
+        c.strokeStyle = shade(b.c2 || b.c, -0.45);
+        const n = Math.min(90, Math.max(8, bh / 1.6));
+        for (let i = 0; i < n; i++) {
+          c.globalAlpha = 0.08 + rand() * 0.2;
+          c.lineWidth = Math.max(0.4, bh * (0.004 + rand() * 0.018));
+          const vv = v0 + rand() * bh, ph = rand() * 10, amp = bh * (0.01 + rand() * 0.03);
+          c.beginPath();
+          c.moveTo(0, vv);
+          for (let u = 0; u <= len + 30; u += 30) c.lineTo(u, vv + Math.sin(u / (60 + bh) + ph) * amp);
+          c.stroke();
+        }
+      } else if (tex === "brushed") {
+        const n = Math.min(160, Math.max(10, bh / 1.2));
+        for (let i = 0; i < n; i++) {
+          c.fillStyle = rand() > 0.5 ? "rgba(255,255,255,0.09)" : "rgba(0,0,0,0.08)";
+          c.fillRect(0, v0 + rand() * bh, len, Math.max(0.4, bh * 0.006));
+        }
+      } else if (tex === "leaf") {
+        const sq = Math.max(6, bh * 0.55);
+        for (let u = 0; u < len; u += sq) {
+          for (let v = v0 - rand() * sq; v < v0 + bh; v += sq) {
+            const t = rand() - 0.5;
+            c.fillStyle = t > 0 ? `rgba(255,245,200,${t * 0.22})` : `rgba(70,45,0,${-t * 0.22})`;
+            c.fillRect(u, v, sq, sq);
+          }
+        }
+        c.fillStyle = "rgba(90,60,10,0.18)";
+        for (let u = 0; u < len; u += sq) c.fillRect(u, v0, Math.max(0.4, sq * 0.03), bh);
+      } else if (tex === "beads" || tex === "pearls") {
+        const r = bh * (tex === "pearls" ? 0.36 : 0.4), step = r * 2.25, vm = v0 + bh / 2;
+        const col = tex === "pearls" ? "#efeae0" : shade(b.c, 0.15);
+        for (let u = step / 2; u < len; u += step) bead(c, u, vm, r, col);
+      } else if (tex === "flutes") {
+        const step = Math.max(3, bh * 0.16);
+        for (let u = 0; u < len; u += step) {
+          const g = c.createLinearGradient(u, 0, u + step, 0);
+          g.addColorStop(0, "rgba(40,25,0,0.35)");
+          g.addColorStop(0.45, "rgba(255,245,210,0.3)");
+          g.addColorStop(1, "rgba(40,25,0,0.3)");
+          c.fillStyle = g;
+          c.fillRect(u, v0, step, bh);
+        }
+      } else if (tex === "ornate") {
+        const step = bh * 1.05, vm = v0 + bh / 2, col = b.orn || shade(b.c, 0.2);
+        for (let u = step / 2; u < len + step; u += step) carve(c, u, vm, bh, col);
+      } else if (tex === "crackle") {
+        for (let i = 0; i < len * bh / 500; i++) {
+          c.fillStyle = rand() > 0.5 ? "rgba(255,190,120,0.1)" : "rgba(30,10,0,0.14)";
+          c.beginPath();
+          c.arc(rand() * len, v0 + rand() * bh, bh * (0.02 + rand() * 0.06), 0, Math.PI * 2);
+          c.fill();
+        }
+        c.strokeStyle = "rgba(25,10,0,0.4)";
+        c.lineWidth = Math.max(0.4, bh * 0.008);
+        for (let i = 0; i < len / Math.max(2, bh * 0.1); i++) {
+          let u = rand() * len, v = v0 + rand() * bh;
+          c.beginPath();
+          c.moveTo(u, v);
+          for (let j = 0; j < 4; j++) { u += (rand() - 0.5) * bh * 0.3; v += (rand() - 0.5) * bh * 0.3; c.lineTo(u, v); }
+          c.stroke();
+        }
+      }
+      c.restore();
+    }
+
+    function bead(c, u, v, r, col) {
+      c.fillStyle = "rgba(0,0,0,0.35)";
+      dot(c, u + r * 0.15, v + r * 0.2, r);
+      const g = c.createRadialGradient(u - r * 0.35, v - r * 0.4, r * 0.1, u, v, r);
+      g.addColorStop(0, "#fffdf5");
+      g.addColorStop(0.35, col);
+      g.addColorStop(1, shade(col, -0.45));
+      c.fillStyle = g;
+      dot(c, u, v, r);
+    }
+
+    // a stylised carved motif: a central leaf between two C-scrolls
+    function carve(c, u, v, bh, col) {
+      const s = bh / 2;
+      const shape = () => {
+        c.lineCap = "round";
+        c.lineWidth = s * 0.2;
+        // two C-scrolls curling away from a central leaf
+        c.beginPath(); c.arc(u - s * 0.55, v + s * 0.05, s * 0.32, -0.2, Math.PI * 1.45); c.stroke();
+        c.beginPath(); c.arc(u + s * 0.55, v + s * 0.05, s * 0.32, Math.PI * 1.55, Math.PI * 3.2); c.stroke();
+        c.beginPath();
+        c.moveTo(u, v - s * 0.62);
+        c.quadraticCurveTo(u + s * 0.32, v, u, v + s * 0.62);
+        c.quadraticCurveTo(u - s * 0.32, v, u, v - s * 0.62);
+        c.fill();
+        c.beginPath(); c.arc(u - s * 0.55, v + s * 0.05, s * 0.1, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(u + s * 0.55, v + s * 0.05, s * 0.1, 0, Math.PI * 2); c.fill();
+      };
+      const pass = (fill, ox, oy) => {
+        c.save();
+        c.translate(ox, oy);
+        c.fillStyle = c.strokeStyle = fill;
+        shape();
+        c.restore();
+      };
+      pass("rgba(0,0,0,0.4)", s * 0.07, s * 0.1);
+      pass("rgba(255,250,225,0.6)", -s * 0.05, -s * 0.06);
+      pass(col, 0, 0);
+      c.strokeStyle = "rgba(0,0,0,0.25)";
+      c.lineWidth = Math.max(0.4, s * 0.04);
+      c.beginPath(); c.moveTo(u, v - s * 0.45); c.lineTo(u, v + s * 0.45); c.stroke();
+    }
+
+    function hexA(hex, a) {
+      const n = parseInt(hex.replace("#", ""), 16);
+      return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+    }
+
+    /* ---------- Dragging ---------- */
+    let drag = null;
+    function toScene(e) {
+      const r = canvas.getBoundingClientRect();
+      const c = state.crop;
+      return [c.x + ((e.clientX - r.left) / r.width) * c.w, c.y + ((e.clientY - r.top) / r.height) * c.h];
+    }
+    function inside([px, py]) {
+      const L = state.rect;
+      return L && px >= L.x && px <= L.x + L.w && py >= L.y && py <= L.y + L.h;
+    }
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!state.rect) return;
+      const p = toScene(e);
+      if (!inside(p)) return;
+      drag = { start: p, offset: state.offset ? state.offset.slice() : [0, 0] };
+      canvas.setPointerCapture(e.pointerId);
+      canvas.classList.add("grabbing");
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!state.rect) return;
+      const p = toScene(e);
+      if (!drag) { canvas.classList.toggle("grab", inside(p)); return; }
+      state.offset = [drag.offset[0] + p[0] - drag.start[0], drag.offset[1] + p[1] - drag.start[1]];
+      schedule();
+    });
+    const endDrag = () => { drag = null; canvas.classList.remove("grabbing"); };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
 
     /* ---------- Placeholder ---------- */
     let placeholderCanvas;
@@ -657,11 +919,12 @@
     /* ---------- Download ---------- */
     $("download").addEventListener("click", () => {
       const type = $("fileType").value;
+      const shape = { original: "room", "1.25": "4x5", "1": "square", "1.7778": "story" }[$("format").value];
       canvas.toBlob((blob) => {
         if (!blob) return;
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `${slug(state.name)}-${$("room").value}-${$("format").value}.${type === "image/png" ? "png" : "jpg"}`;
+        a.download = `${slug(state.name)}-${state.room.id}-${shape}.${type === "image/png" ? "png" : "jpg"}`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -678,56 +941,32 @@
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     }
-    function hexToRgb(color) {
-      const rgb = /^rgb\((\d+),(\d+),(\d+)\)$/.exec(color);
-      if (rgb) return rgb.slice(1).map(Number);
-      const n = parseInt(color.replace("#", ""), 16);
-      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-    }
     function shade(hex, amt) {
-      const [r, g, b] = hexToRgb(hex);
+      const n = parseInt(hex.replace("#", ""), 16);
+      const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
       const t = amt < 0 ? 0 : 255, p = Math.abs(amt);
       return `rgb(${Math.round(r + (t - r) * p)},${Math.round(g + (t - g) * p)},${Math.round(b + (t - b) * p)})`;
     }
-    function luminance(hex) {
-      const [r, g, b] = hexToRgb(hex);
-      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    function poly(c, pts) {
+      c.beginPath();
+      pts.forEach(([px, py], i) => (i ? c.lineTo(px, py) : c.moveTo(px, py)));
+      c.closePath();
     }
-    function roundRect(x, y, w, h, r) {
-      r = Math.max(0, Math.min(r, w / 2, h / 2));
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-    function poly(pts) {
-      ctx.beginPath();
-      pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
-      ctx.closePath();
-    }
-    function line(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
-    function dot(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
-    function insetShadow(x, y, w, h, size, alpha) {
-      const edges = [
-        [x, y, x, y + size, [x, y, w, size]],
-        [x, y, x + size, y, [x, y, size, h]],
-      ];
-      edges.forEach(([x1, y1, x2, y2, rect]) => {
-        const g = ctx.createLinearGradient(x1, y1, x2, y2);
+    function dot(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+    function insetShadow(c, x, y, w, h, size, alpha) {
+      [[x, y, x, y + size, [x, y, w, size]], [x, y, x + size, y, [x, y, size, h]]].forEach(([x1, y1, x2, y2, rect]) => {
+        const g = c.createLinearGradient(x1, y1, x2, y2);
         g.addColorStop(0, `rgba(0,0,0,${alpha})`);
         g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(...rect);
+        c.fillStyle = g;
+        c.fillRect(...rect);
       });
     }
     function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
     function slug(s) { return String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "painting"; }
     function escapeHTML(s) { return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
 
-    schedule();
+    loadRoom();
   })();
   </script>
 </body>

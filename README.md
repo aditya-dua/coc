@@ -46,13 +46,18 @@ The admin uses [Sveltia CMS](https://sveltiacms.app/) with GitHub as the backend
 
 ### Wall mockups
 
-`/admin/mockup.html` shows a painting framed on a wall and downloads the result as a JPG or PNG, for sharing on Instagram or WhatsApp or sending to a buyer. Upload a photo or pick a painting from the website, then choose:
+`/admin/mockup.html` shows a painting framed on a wall in a real room photo and downloads the result as a JPG or PNG, for sharing on Instagram or WhatsApp or sending to a buyer. Upload a photo or pick a painting from the website, then choose:
 
-- the frame (none, black, white, oak, walnut, gold or ornate gold), its width, and an optional mat
-- the wall colour and finish (paint, lime plaster, brick or wood panels)
-- the room (sofa, console table, bed or wall only), with an optional picture light
+- the room: 17 photos of living rooms, bedrooms, hallways and a study, each with an empty wall. Drag the painting to move it.
+- the frame, shown as corner samples:
+  - **Classic**: black, white, oak, walnut, teak, gold leaf, brushed gold, champagne, gilded walnut, baroque, acanthus, fluted gold, silver, rose gold and more.
+  - **Antique & heritage**: antique gilt, Florentine gilt, Victorian walnut and gilt, heritage carved teak, temple gold, distressed silver, ebony and brass, antique black and gold, bronze crackle.
+  - **Your own**: a custom colour (with finish and profile), or a photo of a real frame moulding, repeated around the painting.
+- the frame width and an optional mat
 - the real artwork width, so it's drawn to scale against the furniture
-- the image shape: 3:2, 4:5, 1:1 or 9:16 story
+- the image shape: the whole room, 4:5, 1:1 or 9:16 story
+
+The room photos are from Unsplash; see [`admin/rooms/CREDITS.md`](admin/rooms/CREDITS.md). The earlier version with drawn rooms and wall colours is still available at `/admin/mockup-simple.html`.
 
 Everything runs in the browser. Photos are not uploaded and nothing is committed to the repository.
 
