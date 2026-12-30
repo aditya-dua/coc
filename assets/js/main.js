@@ -373,7 +373,10 @@
   /* ---------- Boot ---------- */
   Promise.all([loadJSON("site.json"), loadJSON("paintings.json")])
     .then(([artist, paintings]) => {
-      const data = { artist, paintings: Array.isArray(paintings) ? paintings.filter((p) => p && p.image) : [] };
+      const data = {
+        artist,
+        paintings: Array.isArray(paintings) ? paintings.filter((p) => p && p.image && !p.draft) : [],
+      };
       buildChrome(data.artist);
       buildHome(data);
       buildGallery(data);

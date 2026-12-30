@@ -44,16 +44,27 @@ collections:
     summary: "{{title}} · {{series}}"
     thumbnail: image
     view_filters:
+      - { label: Work in progress, field: draft, pattern: true }
       - { label: Featured, field: featured, pattern: true }
       - { label: Sold, field: available, pattern: false }
     view_groups:
       - { label: Category, field: series }
     fields:
       - { name: title, label: Title, widget: string }
+      - name: draft
+        label: Work in progress (hidden from website)
+        widget: boolean
+        default: false
+        hint: >-
+          Keeps this painting and its photo off the live website until you turn
+          this off. Note: anyone who can view the GitHub repository can still see it.
       - name: image
         label: Photo
         widget: image
-        hint: Upload a clear photo of the artwork. Large photos are resized and converted automatically.
+        required: false
+        hint: >-
+          Upload a clear photo of the artwork. Large photos are resized and converted
+          automatically. Required before a painting can be shown on the website.
       - name: series
         label: Category
         widget: string

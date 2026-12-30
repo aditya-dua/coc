@@ -35,14 +35,20 @@ No database is required. Each form sends a plain-text email to the configured re
 
 The easiest way to manage content is the admin page at `/admin/` (for example `http://adityadua.com/coc/admin/`). It edits:
 
-- `data/paintings.json` — the list of artworks (add, edit, replace photo, reorder, remove, mark Featured or Sold)
+- `data/paintings.json` — the list of artworks (add, edit, replace photo, reorder, remove, mark Featured, Sold or Work in progress)
 - `data/site.json` — artist text, email, WhatsApp number, location and social links
 
 Uploaded photos go to `images/portfolio/` and are resized to at most 2000px and converted to WebP in the browser before upload.
 
 ### Admin access
 
-The admin uses [Sveltia CMS](https://sveltiacms.app/) with GitHub as the backend. Every save is a commit to `main`, which runs the GitHub Pages workflow and publishes the change in a minute or two. The workflow first checks that both data files are valid and that every painting's photo exists, and stops the deploy if not.
+The admin uses [Sveltia CMS](https://sveltiacms.app/) with GitHub as the backend. Every save is a commit to `main`, which runs the GitHub Pages workflow and publishes the change in a minute or two. The workflow runs `tools/prepare-site.js`, which stops the deploy if a data file is broken or a visible painting's photo is missing.
+
+### Work in progress
+
+Turn on **Work in progress (hidden from website)** for a painting to keep it off the site. A WIP painting can be saved without a photo. When deploying, `tools/prepare-site.js` removes WIP paintings from the published `data/paintings.json` and leaves out photos used only by WIP paintings, so they can't be reached on the live site.
+
+WIP paintings and their photos are still stored in this repository. Keep the repository **private** if unfinished work must not be seen. GitHub Pages from a private repository needs a paid GitHub plan (for example Pro); the website itself stays public.
 
 Only GitHub users with **write access** to this repository can sign in:
 
@@ -63,6 +69,7 @@ Each artwork in `data/paintings.json` has:
   "series": "Pichwai Art",
   "featured": true,
   "available": true,
+  "draft": false,
   "medium": "Original artwork",
   "dimensions": "Details on request",
   "year": "2024",
