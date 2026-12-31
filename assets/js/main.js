@@ -349,8 +349,6 @@
     }
   }
 
-  }
-
   function setupPagesFormFallback(artist) {
     if (!window.location.hostname.endsWith("github.io")) return;
     document.querySelectorAll('form[action="send-mail.php"]').forEach((form) => {
