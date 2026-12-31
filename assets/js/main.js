@@ -1,7 +1,7 @@
 /* ============================================================
    Collage of Colors — site logic
    Loads data/site.json + data/paintings.json (edited via /admin/)
-   and renders grids, filters, lightbox.
+   and renders grids, filters, artwork pages.
    ============================================================ */
 (function () {
   "use strict";
@@ -25,6 +25,7 @@
   /* ---------- Shared chrome (nav + footer) ---------- */
   function buildChrome(artist) {
     const page = document.body.dataset.page || "";
+    const activePage = page === "artwork" ? "portfolio" : page;
     const links = page === "home"
       ? [
           ["#work", "Work", "work"],
@@ -40,7 +41,7 @@
           ["commission.html", "Commission", "commission"],
         ];
     const navLinks = links
-      .map(([h, label, key]) => `<a href="${h}" class="${page === key ? "active" : ""}">${label}</a>`)
+      .map(([h, label, key]) => `<a href="${h}" class="${activePage === key ? "active" : ""}">${label}</a>`)
       .join("");
 
     const nav = document.querySelector(".nav .wrap");
@@ -104,19 +105,21 @@
   function cardHTML(p, idx) {
     const sold = !p.available ? `<span class="sold">Sold</span>` : "";
     return `
-      <figure class="card" data-idx="${idx}" tabindex="0" role="button" aria-label="Open ${escapeAttr(p.title)}">
-        <div class="frame">
-          <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)} — ${escapeAttr(p.medium)}" loading="lazy" />
-          ${sold}
-        </div>
-        <figcaption>
-          <div>
-            <div class="t">${escapeHTML(p.title)}</div>
-            <div class="m">${[p.medium, p.dimensions].filter(Boolean).map(escapeHTML).join(" · ")}</div>
+      <a class="card" data-idx="${idx}" href="artwork.html?id=${encodeURIComponent(paintingId(p))}" aria-label="View ${escapeAttr(p.title)}">
+        <figure>
+          <div class="frame">
+            <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)} — ${escapeAttr(p.medium)}" loading="lazy" />
+            ${sold}
           </div>
-          ${p.year ? `<div class="yr">${p.year}</div>` : ""}
-        </figcaption>
-      </figure>`;
+          <figcaption>
+            <div>
+              <div class="t">${escapeHTML(p.title)}</div>
+              <div class="m">${[p.medium, p.dimensions].filter(Boolean).map(escapeHTML).join(" · ")}</div>
+            </div>
+            ${p.year ? `<div class="yr">${p.year}</div>` : ""}
+          </figcaption>
+        </figure>
+      </a>`;
   }
 
   function revealCards(container) {
@@ -139,79 +142,11 @@
     cards.forEach((c) => io.observe(c));
   }
 
-  /* ---------- Lightbox ---------- */
-  function createLightbox(list, inquireHref) {
-    let lb = document.querySelector(".lb");
-    if (!lb) {
-      lb = document.createElement("div");
-      lb.className = "lb";
-      lb.innerHTML = `
-        <button class="lb-close" aria-label="Close">×</button>
-        <button class="lb-nav prev" aria-label="Previous">‹</button>
-        <button class="lb-nav next" aria-label="Next">›</button>
-        <div class="lb-stage"><img alt="" /></div>
-        <div class="lb-info"></div>`;
-      document.body.appendChild(lb);
-    }
-    const img = lb.querySelector(".lb-stage img");
-    const info = lb.querySelector(".lb-info");
-    let cur = 0;
-
-    function render(i) {
-      cur = (i + list.length) % list.length;
-      const p = list[cur];
-      img.src = p.image;
-      img.alt = `${p.title} — ${p.medium}`;
-      const status = p.available
-        ? `<div class="status ok">Available</div><a class="btn arrow inquire" href="${inquireHref}">Inquire</a>`
-        : `<div class="status sold">Sold · Prints may be available</div>`;
-      info.innerHTML = `
-        <span class="tag">${escapeHTML(p.series || "Work")}</span>
-        <h3>${escapeHTML(p.title)}</h3>
-        <div class="meta">${[p.medium, p.dimensions, p.year].filter(Boolean).map(escapeHTML).join(" · ")}</div>
-        ${p.story ? `<p class="story">${escapeHTML(p.story)}</p>` : ""}
-        ${status}`;
-    }
-    function open(i) { render(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
-    function close() { lb.classList.remove("open"); document.body.style.overflow = ""; }
-
-    lb.querySelector(".lb-close").onclick = close;
-    lb.querySelector(".prev").onclick = () => render(cur - 1);
-    lb.querySelector(".next").onclick = () => render(cur + 1);
-    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
-    document.addEventListener("keydown", (e) => {
-      if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") render(cur - 1);
-      if (e.key === "ArrowRight") render(cur + 1);
-    });
-    // swipe
-    let sx = 0;
-    lb.querySelector(".lb-stage").addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
-    lb.querySelector(".lb-stage").addEventListener("touchend", (e) => {
-      const dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 50) render(dx < 0 ? cur + 1 : cur - 1);
-    });
-    return open;
-  }
-
-  function wireCards(container, list, openLightbox) {
-    container.querySelectorAll(".card").forEach((card) => {
-      const open = () => openLightbox(parseInt(card.dataset.idx, 10));
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
-      });
-    });
-  }
-
   /* ---------- Page builders ---------- */
   function buildHome(data) {
     const grid = document.querySelector("#featuredGrid");
     if (!grid) return;
     const list = data.paintings;
-    const inquire = "contact.html";
-    const openLb = createLightbox(list, inquire);
     const bestGrid = document.querySelector("#bestWorkGrid");
     const filterBar = document.querySelector("#homeFilters");
     const series = ["All", ...Array.from(new Set(list.map((p) => p.series).filter(Boolean)))];
@@ -219,20 +154,15 @@
     if (bestGrid) {
       const featured = list.filter((p) => p.featured).slice(0, 6);
       bestGrid.innerHTML = featured.map((p) => {
-        const index = list.indexOf(p);
-        return `<button class="best-thumb" data-idx="${index}" aria-label="View ${escapeAttr(p.title)}">
+        return `<a class="best-thumb" href="artwork.html?id=${encodeURIComponent(paintingId(p))}" aria-label="View ${escapeAttr(p.title)}">
           <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)}" loading="lazy" />
-        </button>`;
+        </a>`;
       }).join("");
-      bestGrid.querySelectorAll(".best-thumb").forEach((thumb) => {
-        thumb.addEventListener("click", () => openLb(parseInt(thumb.dataset.idx, 10)));
-      });
     }
 
     function render(filter) {
       const visible = filter === "All" || !filter ? list : list.filter((p) => p.series === filter);
       grid.innerHTML = visible.map((p) => cardHTML(p, list.indexOf(p))).join("");
-      wireCards(grid, list, openLb);
       revealCards(grid);
     }
 
@@ -270,7 +200,6 @@
     const grid = document.querySelector("#galleryGrid");
     if (!grid) return;
     const all = data.paintings;
-    const openLb = createLightbox(all, "contact.html");
 
     // filters
     const series = ["All", ...Array.from(new Set(all.map((p) => p.series).filter(Boolean)))];
@@ -290,13 +219,87 @@
 
     function render(filter) {
       const list = filter === "All" || !filter ? all : all.filter((p) => p.series === filter);
-      // keep original indices so lightbox navigation spans the full collection
       grid.innerHTML = list.map((p) => cardHTML(p, all.indexOf(p))).join("");
-      wireCards(grid, all, openLb);
       revealCards(grid);
     }
     render("All");
     setText("#galleryCount", all.length + " works");
+  }
+
+  function buildArtwork(data) {
+    const root = document.querySelector("#artworkRoot");
+    if (!root) return;
+
+    const id = new URLSearchParams(window.location.search).get("id");
+    const all = data.paintings;
+    const index = all.findIndex((painting) => paintingId(painting) === id);
+    if (index < 0) {
+      root.innerHTML = `
+        <div class="artwork-missing">
+          <span class="eyebrow red">Artwork not found</span>
+          <h1>This painting could not be found.</h1>
+          <a class="btn arrow" href="portfolio.html">Return to portfolio</a>
+        </div>`;
+      return;
+    }
+
+    const painting = all[index];
+    const previous = all[(index - 1 + all.length) % all.length];
+    const next = all[(index + 1) % all.length];
+    const related = all
+      .filter((item) => paintingId(item) !== paintingId(painting) && item.series === painting.series)
+      .slice(0, 3);
+    const paragraphs = String(painting.story || "")
+      .split(/\n{2,}/)
+      .filter(Boolean)
+      .map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`)
+      .join("");
+
+    document.title = `${painting.title} — Collage of Colors`;
+    const description = document.querySelector('meta[name="description"]');
+    if (description && painting.story) {
+      description.content = painting.story.replace(/\s+/g, " ").slice(0, 155);
+    }
+
+    root.innerHTML = `
+      <a class="artwork-back" href="portfolio.html">← Back to portfolio</a>
+      <div class="artwork-layout">
+        <div class="artwork-visual">
+          <img src="${escapeAttr(painting.image)}" alt="${escapeAttr(painting.title)} — ${escapeAttr(painting.medium)}" />
+        </div>
+        <article class="artwork-copy">
+          <span class="eyebrow red">${escapeHTML(painting.series || "Original artwork")}</span>
+          <h1>${escapeHTML(painting.title)}</h1>
+          <div class="artwork-meta">${[painting.medium, painting.dimensions, painting.year].filter(Boolean).map(escapeHTML).join(" · ")}</div>
+          <div class="artwork-story">${paragraphs}</div>
+          <a class="btn arrow" href="commission.html">Enquire about this work</a>
+        </article>
+      </div>
+      <nav class="artwork-pagination" aria-label="Browse artwork">
+        <a href="artwork.html?id=${encodeURIComponent(paintingId(previous))}">
+          <span>Previous</span>
+          <strong>${escapeHTML(previous.title)}</strong>
+        </a>
+        <a class="next" href="artwork.html?id=${encodeURIComponent(paintingId(next))}">
+          <span>Next</span>
+          <strong>${escapeHTML(next.title)}</strong>
+        </a>
+      </nav>
+      ${related.length ? `
+        <section class="related-work">
+          <div class="section-head compact">
+            <div>
+              <span class="eyebrow red">${escapeHTML(painting.series)}</span>
+              <h2>Related work</h2>
+            </div>
+          </div>
+          <div class="grid cols-3" id="relatedGrid">
+            ${related.map((item) => cardHTML(item, all.indexOf(item))).join("")}
+          </div>
+        </section>` : ""}`;
+
+    const relatedGrid = document.querySelector("#relatedGrid");
+    if (relatedGrid) revealCards(relatedGrid);
   }
 
   function buildAbout(data) {
@@ -345,23 +348,24 @@
       target.classList.add("error");
     }
 
-    function setupPagesFormFallback(artist) {
-      if (!window.location.hostname.endsWith("github.io")) return;
-      document.querySelectorAll('form[action="send-mail.php"]').forEach((form) => {
-        form.addEventListener("submit", (event) => {
-          event.preventDefault();
-          const values = new FormData(form);
-          const type = values.get("form_type") === "commission" ? "Commission request" : "Website enquiry";
-          const lines = [];
-          for (const [key, value] of values.entries()) {
-            if (!value || key === "website" || key === "form_type") continue;
-            const label = key.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-            lines.push(`${label}: ${value}`);
-          }
-          window.location.href = `mailto:${artist.email}?subject=${encodeURIComponent(type)}&body=${encodeURIComponent(lines.join("\n\n"))}`;
-        });
+  }
+
+  function setupPagesFormFallback(artist) {
+    if (!window.location.hostname.endsWith("github.io")) return;
+    document.querySelectorAll('form[action="send-mail.php"]').forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const values = new FormData(form);
+        const type = values.get("form_type") === "commission" ? "Commission request" : "Website enquiry";
+        const lines = [];
+        for (const [key, value] of values.entries()) {
+          if (!value || key === "website" || key === "form_type") continue;
+          const label = key.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+          lines.push(`${label}: ${value}`);
+        }
+        window.location.href = `mailto:${artist.email}?subject=${encodeURIComponent(type)}&body=${encodeURIComponent(lines.join("\n\n"))}`;
       });
-    }
+    });
   }
 
   /* ---------- Helpers ---------- */
@@ -369,6 +373,15 @@
   function setHTML(sel, v) { const e = document.querySelector(sel); if (e && v != null) e.innerHTML = v; }
   function escapeHTML(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
   function escapeAttr(s) { return escapeHTML(s); }
+  function paintingId(painting) {
+    if (painting.id) return String(painting.id);
+    return String(painting.title || "artwork")
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
 
   /* ---------- Boot ---------- */
   Promise.all([loadJSON("site.json"), loadJSON("paintings.json")])
@@ -380,6 +393,7 @@
       buildChrome(data.artist);
       buildHome(data);
       buildGallery(data);
+      buildArtwork(data);
       buildAbout(data);
       buildContact(data);
       showFormStatus();

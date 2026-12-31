@@ -37,12 +37,23 @@ if (paintings && !Array.isArray(paintings)) errors.push("data/paintings.json mus
 const list = Array.isArray(paintings) ? paintings : [];
 const visible = list.filter((p) => p && !p.draft);
 const drafts = list.filter((p) => p && p.draft);
+const paintingId = (painting) =>
+  String(painting.id || painting.title || "artwork")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+const publicIds = new Set();
 
 visible.forEach((p, i) => {
   const label = `Painting "${p.title || `#${i + 1}`}"`;
   if (!p.title) errors.push(`${label}: missing title`);
   if (!p.image) errors.push(`${label}: missing photo (add one, or mark it Work in progress)`);
   else if (!fs.existsSync(path.join(root, p.image))) errors.push(`${label}: photo not found at ${p.image}`);
+  const id = paintingId(p);
+  if (publicIds.has(id)) errors.push(`${label}: duplicate page ID "${id}"`);
+  publicIds.add(id);
 });
 
 if (errors.length) {
