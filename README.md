@@ -46,7 +46,7 @@ The admin uses [Sveltia CMS](https://sveltiacms.app/) with GitHub as the backend
 
 ### Wall mockups
 
-`/admin/mockup.html` shows a painting framed on a wall in a real room photo and downloads the result as a JPG or PNG, for sharing on Instagram or WhatsApp or sending to a buyer. Upload a photo or pick a painting from the website, then choose:
+`/admin/mockup.html` (linked from the CMS: the **Wall mockup** button in the corner, the Paintings header and the Photo field) shows a painting framed on a wall in a real room photo and downloads the result as a JPG or PNG, for sharing on Instagram or WhatsApp or sending to a buyer. Upload a photo or pick a painting from the website, then choose:
 
 - the room: 17 photos of living rooms, bedrooms, hallways and a study, each with an empty wall. Drag the painting to move it.
 - the frame, shown as corner samples:
@@ -61,7 +61,7 @@ The room photos are from Unsplash; see [`admin/rooms/CREDITS.md`](admin/rooms/CR
 
 Everything runs in the browser. Photos are not uploaded and nothing is committed to the repository.
 
-Both mockup pages ask you to sign in first. They reuse your CMS sign-in on this site, or accept a GitHub token, and only open for accounts that can edit this repository. The admin pages also tell search engines not to list them. GitHub Pages can't enforce logins on the server, so this keeps casual visitors out but the files are still public in the repository. For a hard lock, put the site behind Cloudflare Access.
+Both mockup pages ask you to sign in first. They reuse your CMS sign-in on this site, or accept a GitHub token, and only open for accounts that can edit this repository. The admin pages carry a `noindex` tag so search engines don't list them, and `robots.txt` at the domain root (in the `aditya-dua.github.io` repository, since crawlers only read it there) keeps the room photos and CMS config out of search. The admin pages themselves aren't blocked in `robots.txt`, because that would stop crawlers from seeing the `noindex` tag. GitHub Pages can't enforce logins on the server, so this keeps casual visitors out but the files are still public in the repository. For a hard lock, put the site behind Cloudflare Access.
 
 ### Work in progress
 
