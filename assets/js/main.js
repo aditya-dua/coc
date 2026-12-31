@@ -1,11 +1,17 @@
 /* ============================================================
    Collage of Colors — site logic
-   Loads data/paintings.json and renders grids, filters, artwork pages.
+   Loads data/site.json + data/paintings.json (edited via /admin/)
+   and renders grids, filters, artwork pages.
    ============================================================ */
 (function () {
   "use strict";
 
-  const DATA_URL = new URL("data/paintings.json", document.baseURI).href;
+  // no-cache: content published from /admin/ appears without waiting on the browser cache
+  const loadJSON = (file) =>
+    fetch(new URL("data/" + file, document.baseURI).href, { cache: "no-cache" }).then((r) => {
+      if (!r.ok) throw new Error(file + " " + r.status);
+      return r.json();
+    });
 
   /* ---------- Theme ---------- */
   const THEME_KEY = "coc-theme";
@@ -99,10 +105,10 @@
   function cardHTML(p, idx) {
     const sold = !p.available ? `<span class="sold">Sold</span>` : "";
     return `
-      <a class="card" data-idx="${idx}" href="artwork.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escapeAttr(p.title)}">
+      <a class="card" data-idx="${idx}" href="artwork.html?id=${encodeURIComponent(paintingId(p))}" aria-label="View ${escapeAttr(p.title)}">
         <figure>
           <div class="frame">
-            <img src="${p.image}" alt="${escapeAttr(p.title)} — ${escapeAttr(p.medium)}" loading="lazy" />
+            <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)} — ${escapeAttr(p.medium)}" loading="lazy" />
             ${sold}
           </div>
           <figcaption>
@@ -148,8 +154,8 @@
     if (bestGrid) {
       const featured = list.filter((p) => p.featured).slice(0, 6);
       bestGrid.innerHTML = featured.map((p) => {
-        return `<a class="best-thumb" href="artwork.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escapeAttr(p.title)}">
-          <img src="${p.image}" alt="${escapeAttr(p.title)}" loading="lazy" />
+        return `<a class="best-thumb" href="artwork.html?id=${encodeURIComponent(paintingId(p))}" aria-label="View ${escapeAttr(p.title)}">
+          <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)}" loading="lazy" />
         </a>`;
       }).join("");
     }
@@ -226,7 +232,7 @@
 
     const id = new URLSearchParams(window.location.search).get("id");
     const all = data.paintings;
-    const index = all.findIndex((painting) => painting.id === id);
+    const index = all.findIndex((painting) => paintingId(painting) === id);
     if (index < 0) {
       root.innerHTML = `
         <div class="artwork-missing">
@@ -241,7 +247,7 @@
     const previous = all[(index - 1 + all.length) % all.length];
     const next = all[(index + 1) % all.length];
     const related = all
-      .filter((item) => item.id !== painting.id && item.series === painting.series)
+      .filter((item) => paintingId(item) !== paintingId(painting) && item.series === painting.series)
       .slice(0, 3);
     const paragraphs = String(painting.story || "")
       .split(/\n{2,}/)
@@ -259,7 +265,7 @@
       <a class="artwork-back" href="portfolio.html">← Back to portfolio</a>
       <div class="artwork-layout">
         <div class="artwork-visual">
-          <img src="${painting.image}" alt="${escapeAttr(painting.title)} — ${escapeAttr(painting.medium)}" />
+          <img src="${escapeAttr(painting.image)}" alt="${escapeAttr(painting.title)} — ${escapeAttr(painting.medium)}" />
         </div>
         <article class="artwork-copy">
           <span class="eyebrow red">${escapeHTML(painting.series || "Original artwork")}</span>
@@ -270,11 +276,11 @@
         </article>
       </div>
       <nav class="artwork-pagination" aria-label="Browse artwork">
-        <a href="artwork.html?id=${encodeURIComponent(previous.id)}">
+        <a href="artwork.html?id=${encodeURIComponent(paintingId(previous))}">
           <span>Previous</span>
           <strong>${escapeHTML(previous.title)}</strong>
         </a>
-        <a class="next" href="artwork.html?id=${encodeURIComponent(next.id)}">
+        <a class="next" href="artwork.html?id=${encodeURIComponent(paintingId(next))}">
           <span>Next</span>
           <strong>${escapeHTML(next.title)}</strong>
         </a>
@@ -325,7 +331,7 @@
           window.location.href = `mailto:${a.email}?subject=${subject}&body=${body}`;
         });
         const note = document.querySelector("#formNote");
-        if (note) note.textContent = "Submitting opens your email app. Add a Formspree ID in data/paintings.json for direct form delivery.";
+        if (note) note.textContent = "Submitting opens your email app. Add a Formspree ID in data/site.json for direct form delivery.";
       }
     }
   }
@@ -367,11 +373,23 @@
   function setHTML(sel, v) { const e = document.querySelector(sel); if (e && v != null) e.innerHTML = v; }
   function escapeHTML(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
   function escapeAttr(s) { return escapeHTML(s); }
+  function paintingId(painting) {
+    if (painting.id) return String(painting.id);
+    return String(painting.title || "artwork")
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
 
   /* ---------- Boot ---------- */
-  fetch(DATA_URL)
-    .then((r) => { if (!r.ok) throw new Error("data " + r.status); return r.json(); })
-    .then((data) => {
+  Promise.all([loadJSON("site.json"), loadJSON("paintings.json")])
+    .then(([artist, paintings]) => {
+      const data = {
+        artist,
+        paintings: Array.isArray(paintings) ? paintings.filter((p) => p && p.image && !p.draft) : [],
+      };
       buildChrome(data.artist);
       buildHome(data);
       buildGallery(data);
@@ -382,7 +400,7 @@
       setupPagesFormFallback(data.artist);
     })
     .catch((err) => {
-      console.error("Could not load paintings.json:", err);
+      console.error("Could not load site data:", err);
       window.__galleryLoadError = err && (err.stack || err.message || String(err));
       const main = document.querySelector("main");
       const hasRenderedGallery = document.querySelector(".card");
