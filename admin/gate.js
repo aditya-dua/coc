@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  const REPO = "aditya-dua/coc";
+  const REPO = "mehtanimisha/coc";
   const CMS_KEY = "sveltia-cms.user";   // where Sveltia CMS keeps its sign-in
   const OWN_KEY = "coc-admin-token";    // token pasted here with "remember" ticked
 
