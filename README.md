@@ -61,6 +61,8 @@ The room photos are from Unsplash; see [`admin/rooms/CREDITS.md`](admin/rooms/CR
 
 Everything runs in the browser. Photos are not uploaded and nothing is committed to the repository.
 
+Both mockup pages ask you to sign in first. They reuse your CMS sign-in on this site, or accept a GitHub token, and only open for accounts that can edit this repository. The admin pages also tell search engines not to list them. GitHub Pages can't enforce logins on the server, so this keeps casual visitors out but the files are still public in the repository. For a hard lock, put the site behind Cloudflare Access.
+
 ### Work in progress
 
 Turn on **Work in progress (hidden from website)** for a painting to keep it off the site. A WIP painting can be saved without a photo. When deploying, `tools/prepare-site.js` removes WIP paintings from the published `data/paintings.json` and leaves out photos used only by WIP paintings, so they can't be reached on the live site.

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="gate.js"></script>
   <meta name="robots" content="noindex, nofollow" />
   <title>Wall mockup · Collage of Colors</title>
   <style>
@@ -170,7 +171,7 @@
   </main>
 
   <script>
-  (function () {
+  adminGate(function () {
     "use strict";
 
     const $ = (id) => document.getElementById(id);
@@ -967,7 +968,7 @@
     function escapeHTML(s) { return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
 
     loadRoom();
-  })();
+  });
   </script>
 </body>
 </html>
