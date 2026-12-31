@@ -52,6 +52,13 @@ collections:
       - { label: Category, field: series }
     fields:
       - { name: title, label: Title, widget: string }
+      - name: id
+        label: Page ID
+        widget: string
+        required: false
+        hint: >-
+          Optional stable URL name, such as peacock-panchayat. If left blank,
+          the website derives it from the title.
       - name: draft
         label: Work in progress (hidden from website)
         widget: boolean
@@ -91,7 +98,12 @@ collections:
         label: Story
         widget: text
         required: false
-        hint: One or two sentences shown when a visitor opens the painting.
+        hint: The description shown on the painting's individual page.
+      - name: source
+        label: Original blog URL
+        widget: string
+        required: false
+        hint: Optional link to the original Collage of Colors blog post.
 
   - name: settings
     label: Site settings

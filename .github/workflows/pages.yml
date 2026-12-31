@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - aditya-dua-artist-portfolio
   workflow_dispatch:
 
 permissions:

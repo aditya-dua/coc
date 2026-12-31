@@ -7,11 +7,12 @@ A lightweight artist portfolio designed for ordinary shared hosting. It uses HTM
 - `index.html` — homepage with a category-filterable portfolio
 - `about.html` — artist story imported from the existing website
 - `portfolio.html` — complete filterable portfolio
+- `artwork.html` — individual artwork view selected through the `id` query parameter
 - `contact.html` — general contact form
 - `commission.html` — detailed commissioned-work request form
 - `send-mail.php` — server-side form delivery
 
-The current portfolio images were imported from `collageofcolors.com` and stored locally in `images/portfolio/`. The replacement site does not depend on the old WordPress installation or its SSL certificate.
+The artwork names, descriptions, and images were imported from the published posts on `collageofcolors.com`. Images are stored locally in `images/portfolio/artworks/`, so the replacement site does not depend on the old WordPress installation or its SSL certificate.
 
 ## Shared hosting deployment
 
@@ -83,20 +84,21 @@ Each artwork in `data/paintings.json` has:
 
 ```json
 {
-  "title": "Pichwai I",
-  "image": "images/portfolio/pichwai-01.jpg",
-  "series": "Pichwai Art",
+  "id": "peacock-panchayat",
+  "title": "Peacock Panchayat",
+  "image": "images/portfolio/artworks/peacock-panchayat.jpg",
+  "series": "Earth & Essence",
   "featured": true,
   "available": true,
   "draft": false,
   "medium": "Original artwork",
   "dimensions": "Details on request",
-  "year": "2024",
-  "story": "A short description."
+  "story": "The published artwork description.",
+  "source": "https://collageofcolors.com/peacock-panchayat/"
 }
 ```
 
-The `series` value automatically creates the category filters on both the homepage and Portfolio page. The homepage "Best work" strip shows the first six paintings with `featured: true`, in list order.
+The `series` value automatically creates the category filters on both the homepage and Portfolio page. The homepage "Best work" strip shows the first six paintings with `featured: true`, in list order. Cards link to `artwork.html?id=<id>`, which renders the full title, description, navigation, and related work. If `id` is blank, the site derives one from the title.
 
 ## Local preview
 
@@ -110,7 +112,7 @@ PHP email delivery can only be tested in an environment with PHP and outbound ma
 
 ## GitHub Pages preview
 
-The included workflow deploys pushes from `main` and `aditya-dua-artist-portfolio` (including saves made in `/admin/`) to:
+The included workflow deploys pushes from `main` (including saves made in `/admin/`) to:
 
 `https://aditya-dua.github.io/coc/`
 
