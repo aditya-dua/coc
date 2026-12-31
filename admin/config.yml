@@ -6,7 +6,7 @@
 
 backend:
   name: github
-  repo: aditya-dua/coc
+  repo: mehtanimisha/coc
   branch: main
   # Sign in with a fine-grained GitHub token (Contents: read & write on this repo).
   # To offer a "Sign in with GitHub" button later, deploy Sveltia CMS Authenticator,
