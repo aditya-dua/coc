@@ -13,8 +13,8 @@ backend:
   # add `base_url: <worker URL>` here and add `oauth` to this list.
   auth_methods: [token]
 
-site_url: http://adityadua.com/coc/
-display_url: http://adityadua.com/coc/
+site_url: https://mehtanimisha.github.io/coc/
+display_url: https://mehtanimisha.github.io/coc/
 
 # Relative paths, matching the existing entries, so images resolve both on
 # GitHub Pages (/coc/) and on shared hosting at the domain root.
