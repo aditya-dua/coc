@@ -7,11 +7,12 @@ A lightweight artist portfolio designed for ordinary shared hosting. It uses HTM
 - `index.html` — homepage with a category-filterable portfolio
 - `about.html` — artist story imported from the existing website
 - `portfolio.html` — complete filterable portfolio
+- `artwork.html` — individual artwork view selected through the `id` query parameter
 - `contact.html` — general contact form
 - `commission.html` — detailed commissioned-work request form
 - `send-mail.php` — server-side form delivery
 
-The current portfolio images were imported from `collageofcolors.com` and stored locally in `images/portfolio/`. The replacement site does not depend on the old WordPress installation or its SSL certificate.
+The artwork names, descriptions, and images were imported from the published posts on `collageofcolors.com`. Images are stored locally in `images/portfolio/artworks/`, so the replacement site does not depend on the old WordPress installation or its SSL certificate.
 
 ## Shared hosting deployment
 
@@ -39,18 +40,19 @@ Each artwork has:
 
 ```json
 {
-  "id": "pichwai-01",
-  "title": "Pichwai I",
+  "id": "peacock-panchayat",
+  "title": "Peacock Panchayat",
   "medium": "Original artwork",
   "dimensions": "Details on request",
-  "series": "Pichwai Art",
+  "series": "Earth & Essence",
   "available": true,
-  "image": "images/portfolio/pichwai-01.jpg",
-  "story": "A short description."
+  "image": "images/portfolio/artworks/peacock-panchayat.jpg",
+  "story": "The published artwork description.",
+  "source": "https://collageofcolors.com/peacock-panchayat/"
 }
 ```
 
-The `series` value automatically creates the category filters on both the homepage and Portfolio page.
+The `series` value automatically creates the category filters on both the homepage and Portfolio page. Cards link to `artwork.html?id=<id>`, which renders the full title, description, navigation, and related work.
 
 ## Local preview
 
