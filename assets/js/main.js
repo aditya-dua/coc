@@ -347,6 +347,7 @@
       target.textContent = "The message could not be sent. Please email us directly.";
       target.classList.add("error");
     }
+  }
 
   }
 
