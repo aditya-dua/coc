@@ -36,10 +36,10 @@ collections:
     label: Paintings
     label_singular: Painting
     description: >-
-      Add, edit or remove artworks. The order here is the order on the website;
-      drag to rearrange. The homepage "Best work" strip shows the first 6 paintings
-      marked Featured. To preview a painting framed on a wall and download the image,
-      open the Wall mockup tool at http://adityadua.com/coc/admin/mockup.html
+      **[Wall mockup ↗](mockup.html)** · Add, edit or remove artworks. The order
+      here is the order on the website; drag to rearrange. The homepage "Best work"
+      strip shows the first 6 paintings marked Featured. Use the Wall mockup to
+      preview a painting framed in a room and download the image.
     file: data/paintings.json
     identifier_field: title
     summary: "{{title}} · {{series}}"
@@ -66,6 +66,7 @@ collections:
         hint: >-
           Upload a clear photo of the artwork. Large photos are resized and converted
           automatically. Required before a painting can be shown on the website.
+          See it framed on a wall in the [Wall mockup ↗](mockup.html).
       - name: series
         label: Category
         widget: string
