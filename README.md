@@ -112,7 +112,7 @@ PHP email delivery can only be tested in an environment with PHP and outbound ma
 
 ## GitHub Pages preview
 
-The included workflow deploys pushes from `main` and `aditya-dua-artist-portfolio` (including saves made in `/admin/`) to:
+The included workflow deploys pushes from `main` (including saves made in `/admin/`) to:
 
 `https://aditya-dua.github.io/coc/`
 
