@@ -344,24 +344,24 @@
       target.textContent = "The message could not be sent. Please email us directly.";
       target.classList.add("error");
     }
+  }
 
-    function setupPagesFormFallback(artist) {
-      if (!window.location.hostname.endsWith("github.io")) return;
-      document.querySelectorAll('form[action="send-mail.php"]').forEach((form) => {
-        form.addEventListener("submit", (event) => {
-          event.preventDefault();
-          const values = new FormData(form);
-          const type = values.get("form_type") === "commission" ? "Commission request" : "Website enquiry";
-          const lines = [];
-          for (const [key, value] of values.entries()) {
-            if (!value || key === "website" || key === "form_type") continue;
-            const label = key.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-            lines.push(`${label}: ${value}`);
-          }
-          window.location.href = `mailto:${artist.email}?subject=${encodeURIComponent(type)}&body=${encodeURIComponent(lines.join("\n\n"))}`;
-        });
+  function setupPagesFormFallback(artist) {
+    if (!window.location.hostname.endsWith("github.io")) return;
+    document.querySelectorAll('form[action="send-mail.php"]').forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const values = new FormData(form);
+        const type = values.get("form_type") === "commission" ? "Commission request" : "Website enquiry";
+        const lines = [];
+        for (const [key, value] of values.entries()) {
+          if (!value || key === "website" || key === "form_type") continue;
+          const label = key.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+          lines.push(`${label}: ${value}`);
+        }
+        window.location.href = `mailto:${artist.email}?subject=${encodeURIComponent(type)}&body=${encodeURIComponent(lines.join("\n\n"))}`;
       });
-    }
+    });
   }
 
   /* ---------- Helpers ---------- */
